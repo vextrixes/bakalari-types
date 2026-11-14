@@ -1,7 +1,8 @@
 use crate::user::SettingModuleType;
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct EmergencyModuleSettings {
     #[serde(rename = "$type")]

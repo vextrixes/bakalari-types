@@ -1,11 +1,14 @@
 use crate::marks::ConfirmationStatus;
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct Mark {
+        #[schema(value_type = String, format = DateTime)]
     pub mark_date: DateTime<FixedOffset>,
+        #[schema(value_type = String, format = DateTime)]
     pub edit_date: DateTime<FixedOffset>,
     pub is_invalid_date: bool,
     pub teacher_id: Option<String>,
@@ -25,6 +28,7 @@ pub struct Mark {
     pub class_rank_text: Option<String>,
     pub id: Option<String>,
     pub points_text: Option<String>,
+        #[schema(value_type = String, format = DateTime)]
     pub confirmed_when: Option<DateTime<FixedOffset>>,
     pub confirmed_by: Option<String>,
     pub verbal_evaluation: Option<String>,

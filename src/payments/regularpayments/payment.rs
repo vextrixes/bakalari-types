@@ -1,12 +1,14 @@
 use crate::payments::regularpayments::PaymentStatus;
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct Payment {
     pub payment_id: i64,
     pub title: Option<String>,
+        #[schema(value_type = String, format = DateTime)]
     pub due_date: DateTime<FixedOffset>,
     pub amount: f64,
     pub status: PaymentStatus,

@@ -4,10 +4,12 @@ use crate::{
 };
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct Change {
+        #[schema(value_type = String, format = DateTime)]
     pub day: DateTime<FixedOffset>,
     pub hours: String,
     pub changetype: Changetype,

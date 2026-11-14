@@ -1,7 +1,8 @@
 use crate::{common_types::StdType, marking::TypeOptions};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename = "PascalCase")]
 pub struct HeaderOptions {
     pub mark_weight_options: Vec<StdType>,

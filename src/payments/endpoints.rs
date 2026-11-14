@@ -5,8 +5,8 @@ use crate::{
         TeacherStudentsItem, TeacherSummary,
     },
     payments::regularpayments::{
-        Payment, PaymentDetail, PaymentsSummary, Prescription,
-        PrescriptionDetail, PrescriptionStudent, PrescriptionStudentDetail,
+        Payment, PaymentDetail, PaymentsSummary, Prescription, PrescriptionDetail,
+        PrescriptionStudent, PrescriptionStudentDetail,
     },
 };
 use std::marker::PhantomData;
@@ -80,21 +80,18 @@ pub const CLASS_FUND_TEACHER_SUMMARY_ENDPOINT: Endpoint<TeacherSummary, ()> = En
     _types: PhantomData,
 };
 
-pub const REGULAR_PRESCRIPTION_DETAIL_ENDPOINT: Endpoint<PrescriptionDetail, ()> =
-    Endpoint::Get {
-        url: "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}",
-        auth: true,
-        _types: PhantomData,
-    };
-
-pub const REGULAR_PRESCRIPTION_STUDENT_DETAIL_ENDPOINT: Endpoint<
-    PrescriptionStudentDetail,
-    (),
-> = Endpoint::Get {
-    url: "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}/students/{studentId}",
+pub const REGULAR_PRESCRIPTION_DETAIL_ENDPOINT: Endpoint<PrescriptionDetail, ()> = Endpoint::Get {
+    url: "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}",
     auth: true,
     _types: PhantomData,
 };
+
+pub const REGULAR_PRESCRIPTION_STUDENT_DETAIL_ENDPOINT: Endpoint<PrescriptionStudentDetail, ()> =
+    Endpoint::Get {
+        url: "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}/students/{studentId}",
+        auth: true,
+        _types: PhantomData,
+    };
 
 pub const REGULAR_PRESCRIPTION_STUDENTS_ENDPOINT: Endpoint<Vec<PrescriptionStudent>, ()> =
     Endpoint::Get {
