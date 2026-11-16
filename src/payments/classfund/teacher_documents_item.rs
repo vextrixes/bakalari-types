@@ -7,7 +7,7 @@ use utoipa::ToSchema;
 pub struct TeacherDocumentsItem {
     pub id: i64,
     pub title: Option<String>,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub total_amount: f64,
     pub amount_per_student: f64,

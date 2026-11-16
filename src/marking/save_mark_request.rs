@@ -6,9 +6,9 @@ use utoipa::ToSchema;
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename = "PascalCase")]
 pub struct SaveMarkRequest {
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub mark_date: DateTime<FixedOffset>,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub publish_date: Option<DateTime<FixedOffset>>,
     pub teacher_id: Option<String>, //check nullability
     pub header_id: String,

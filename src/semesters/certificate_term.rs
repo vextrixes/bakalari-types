@@ -20,7 +20,7 @@ pub struct CertificateTerm {
     pub absent_hours: Option<i64>,
     pub not_excused_hours: Option<i64>,
     pub marks_average: Option<f64>,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub certificate_date: Option<DateTime<FixedOffset>>,
 }
 

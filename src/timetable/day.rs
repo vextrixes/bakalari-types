@@ -8,10 +8,10 @@ use utoipa::ToSchema;
 pub struct Day {
     pub atoms: Vec<Atom>,
     pub day_of_week: i64,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub day_description: String,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub day_type: DateTime<FixedOffset>,
     pub assistance_atoms: Vec<AssistanceAtom>,
 }

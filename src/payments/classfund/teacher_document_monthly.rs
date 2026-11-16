@@ -6,7 +6,7 @@ use utoipa::ToSchema;
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct TeacherDocumentsMonthly {
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub monthly_balance: f64,
     pub items: Vec<TeacherDocumentsItem>,

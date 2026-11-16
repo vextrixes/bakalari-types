@@ -9,6 +9,6 @@ pub struct KomensModuleSettings {
     #[serde(rename = "$type")]
     pub r#type: SettingModuleType,
     pub upload_folder_verified: bool,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub current_school_year_start_date: DateTime<FixedOffset>,
 }

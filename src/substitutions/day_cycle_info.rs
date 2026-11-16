@@ -11,7 +11,7 @@ pub struct SubstitutionCycles {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct DayCycleInfo {
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub code: Option<String>,
     pub abbrev: Option<String>,

@@ -12,7 +12,7 @@ pub struct PrescriptionDetail {
     pub payment_type_name: Option<String>,
     pub amount: f64,
     pub state: PrescriptionState,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub due_date_max: DateTime<FixedOffset>,
     pub bank_account: Option<String>,
     pub specific_symbol: Option<i64>,

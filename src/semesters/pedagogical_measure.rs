@@ -14,7 +14,7 @@ pub struct PedagogicalMeasure {
     pub school_year: String,
     pub semester: String,
     pub type_label: String,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub type_id: String,
     pub text: String,

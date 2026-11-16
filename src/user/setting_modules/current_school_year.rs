@@ -7,8 +7,8 @@ use utoipa::ToSchema;
 pub struct CurrentSchoolYear {
     pub id: String,
     pub name: String,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub effective_start_date: DateTime<FixedOffset>,
-        #[schema(value_type = String, format = DateTime)]
+    #[schema(value_type = String, format = DateTime)]
     pub effective_end_date: DateTime<FixedOffset>,
 }
