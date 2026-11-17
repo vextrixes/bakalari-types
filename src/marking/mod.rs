@@ -1,6 +1,5 @@
 mod atom;
 mod atom_marks;
-mod endpoints;
 mod header;
 mod header_definitions;
 mod header_options;
@@ -12,7 +11,6 @@ mod type_options;
 
 pub use atom::*;
 pub use atom_marks::*;
-pub use endpoints::*;
 pub use header::*;
 pub use header_definitions::*;
 pub use header_options::*;
