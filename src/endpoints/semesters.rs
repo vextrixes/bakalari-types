@@ -1,17 +1,21 @@
 use crate::{
-    endpoints::Endpoint,
+    endpoints::macros::new_endpoint,
     semesters::{CertificateTerms, PedagogicalMeasures},
 };
 use std::marker::PhantomData;
 
-pub const GET_CERTIFICATE_TERMS_ENDPOINT: Endpoint<CertificateTerms, ()> = Endpoint::Get {
-    url: "/api/3/marks/final",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_CERTIFICATE_TERMS_ENDPOINT,
+    Get,
+    "/api/3/marks/final",
+    true,
+    CertificateTerms
+);
 
-pub const GET_PEDAGOGICAL_MEASURES_ENDPOINT: Endpoint<PedagogicalMeasures, ()> = Endpoint::Get {
-    url: "/api/3/marks/measures",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_PEDAGOGICAL_MEASURES_ENDPOINT,
+    Get,
+    "/api/3/marks/measures",
+    true,
+    PedagogicalMeasures
+);

@@ -1,34 +1,38 @@
 use crate::{
     absence::{AbsenceOverviewResponse, ExcuseAbsenceResponse, StudentTimetableAbsenceResponse},
-    endpoints::{ContentType, Endpoint},
+    endpoints::macros::new_endpoint,
 };
 use std::marker::PhantomData;
 
-pub const CAN_STUDENT_EXCUSE_ABSENCE_ENDPOINT: Endpoint<bool, ()> = Endpoint::Get {
-    url: "/api/3/absence/canexcuse/{studentId}",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_CAN_STUDENT_EXCUSE_ABSENCE_ENDPOINT,
+    Get,
+    "/api/3/absence/canexcuse/{studentId}",
+    true,
+    bool
+);
 
-pub const GET_STUDENT_ABSENCE_ENDPOINT: Endpoint<AbsenceOverviewResponse, ()> = Endpoint::Get {
-    url: "/api/3/absence/student",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_STUDENT_ABSENCE_ENDPOINT,
+    Get,
+    "/api/3/absence/student",
+    true,
+    AbsenceOverviewResponse
+);
 
-pub const GET_STUDENT_TIMETABLE_WITH_ABSENCES_ENDPOINT: Endpoint<
-    StudentTimetableAbsenceResponse,
-    (),
-> = Endpoint::Get {
-    url: "/api/3/timetable/student/{studentId}",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_STUDENT_TIMETABLE_WITH_ABSENCES_ENDPOINT,
+    Get,
+    "/api/3/timetable/student/{studentId}",
+    true,
+    StudentTimetableAbsenceResponse
+);
 
-pub const EXCUSE_KOMENS_ABSENCE_ENDPOINT: Endpoint<ExcuseAbsenceResponse, ()> = Endpoint::Put {
-    //TODO unknown behaviour (and request type) // probably absenceRecord or AbsenceRecordWithSubject
-    url: "/api/3/absence",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    PUT_EXCUSE_KOMENS_ABSENCE_ENDPOINT,
+    Put,
+    "/api/3/timetable/student/{studentId}",
+    true,
+    ExcuseAbsenceResponse,
+    () //TODO unknown behaviour (and request type) // probably absenceRecord or AbsenceRecordWithSubject
+);

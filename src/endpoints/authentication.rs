@@ -1,24 +1,31 @@
 use crate::{
     authentication::{LoginRequest, LoginSuccess, OpenIdDiscovery},
-    endpoints::{ContentType, Endpoint},
+    endpoints::{ContentType, macros::new_endpoint},
 };
 use std::marker::PhantomData;
 
-pub const LOGIN_ENDPOINT: Endpoint<LoginSuccess, LoginRequest> = Endpoint::Post {
-    url: "/api/login",
-    auth: false,
-    content_type: ContentType::Urlencoded,
-    _types: PhantomData,
-};
+new_endpoint!(
+    POST_LOGIN_ENDPOINT,
+    Post,
+    "/api/login",
+    false,
+    ContentType::Urlencoded,
+    LoginSuccess,
+    LoginRequest
+);
 
-pub const OPEN_ID_DISCOVERY_ENDPOINT: Endpoint<OpenIdDiscovery, ()> = Endpoint::Get {
-    url: "/.well-known/openid-configuration",
-    auth: false,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_OPEN_ID_DISCOVERY_ENDPOINT,
+    Get,
+    "/.well-known/openid-configuration",
+    false,
+    OpenIdDiscovery
+);
 
-pub const LOGIN_TOKEN_ENDPOINT: Endpoint<String, ()> = Endpoint::Get {
-    url: "/api/3/logintoken",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_LOGIN_TOKEN_ENDPOINT,
+    Get,
+    "/api/3/logintoken",
+    true,
+    String
+);

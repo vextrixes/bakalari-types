@@ -3,52 +3,64 @@ use crate::{
         AbsenceRecordResult, AbsenceResponse, Entries, LessonPast, LessonTag, SaveAbsenceRequest,
         SaveRecordRequest, StudentsTimetableResponse,
     },
-    endpoints::{ContentType, Endpoint},
+    endpoints::macros::new_endpoint,
 };
 use std::marker::PhantomData;
 
-pub const EDIT_CLASSBOOK_ENDPOINT: Endpoint<(), SaveRecordRequest> = Endpoint::Post {
-    url: "/api/3/classbook/{recordId}",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    POST_EDIT_CLASSBOOK_ENDPOINT,
+    Post,
+    "/api/3/classbook/{recordId}",
+    true,
+    (),
+    SaveRecordRequest
+);
 
-pub const PREVIOUS_LESSON_INFO_CLASSBOOK_ENDPOINT: Endpoint<LessonPast, ()> = Endpoint::Get {
-    url: "/api/3/lesson/{lessonId}/past",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_PREVIOUS_LESSON_INFO_CLASSBOOK_ENDPOINT,
+    Get,
+    "/api/3/lesson/{lessonId}/past",
+    true,
+    LessonPast
+);
 
-pub const LESSON_TAGS_CLASSBOOK_ENDPOINT: Endpoint<Vec<LessonTag>, ()> = Endpoint::Get {
-    url: "/api/3/classbook/lessonTags",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_LESSON_TAGS_CLASSBOOK_ENDPOINT,
+    Get,
+    "/api/3/classbook/lessonTags",
+    true,
+    Vec<LessonTag>
+);
 
-pub const CLASSBOOK_ABSENCE_ENDPOINT: Endpoint<AbsenceResponse, ()> = Endpoint::Get {
-    url: "/api/3/lesson/{lessonId}/absence",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_CLASSBOOK_ABSENCE_ENDPOINT,
+    Get,
+    "/api/3/lesson/{lessonId}/absence",
+    true,
+    AbsenceResponse
+);
 
-pub const GET_CLASSBOOK_ENDPOINT: Endpoint<Entries, ()> = Endpoint::Get {
-    url: "/api/3/classbook",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_CLASSBOOK_ENDPOINT,
+    Get,
+    "/api/3/classbook",
+    true,
+    Entries
+);
 
-pub const CLASSBOOK_STUDENT_TIMETABLE_ENDPOINT: Endpoint<StudentsTimetableResponse, ()> =
-    Endpoint::Get {
-        url: "/api/3/lesson/{lessonId}/studentsTimetable",
-        auth: true,
-        _types: PhantomData,
-    };
+new_endpoint!(
+    GET_CLASSBOOK_STUDENT_TIMETABLE_ENDPOINT,
+    Get,
+    "/api/3/lesson/{lessonId}/studentsTimetable",
+    true,
+    StudentsTimetableResponse
+);
 
-pub const EDIT_CLASSBOOK_ABSENCE_ENDPOINT: Endpoint<AbsenceRecordResult, Vec<SaveAbsenceRequest>> =
-    Endpoint::Put {
-        url: "/api/3/lesson/{lessonId}/absence",
-        auth: true,
-        content_type: ContentType::Json,
-        _types: PhantomData,
-    };
+new_endpoint!(
+    PUT_CLASSBOOK_ABSENCE_ENDPOINT,
+    Put,
+    "/api/3/lesson/{lessonId}/absence",
+    true,
+    AbsenceRecordResult,
+    Vec<SaveAbsenceRequest>
+);

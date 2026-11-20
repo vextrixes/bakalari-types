@@ -1,24 +1,25 @@
 use crate::{
-    endpoints::{ContentType, Endpoint},
+    endpoints::{ContentType, macros::new_endpoint},
     marks::Marks,
 };
 use std::marker::PhantomData;
 
-pub const CONFIRM_MARKS_ENDPOINT: Endpoint<(), Vec<String>> = Endpoint::Post {
-    url: "/api/3/marks/SetClassificationConfirmation",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    POST_CONFIRM_MARKS_ENDPOINT,
+    Post,
+    "/api/3/marks/SetClassificationConfirmation",
+    true,
+    ContentType::Json,
+    (),
+    Vec<String>
+);
 
-pub const COUNT_NEW_MARKS_ENDPOINT: Endpoint<i64, ()> = Endpoint::Get {
-    url: "/api/3/marks/count-new",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_COUNT_NEW_MARKS_ENDPOINT,
+    Get,
+    "/api/3/marks/count-new",
+    true,
+    i64
+);
 
-pub const MARKS_ENDPOINT: Endpoint<Marks, ()> = Endpoint::Get {
-    url: "/api/3/marks",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(GET_MARKS_ENDPOINT, Get, "/api/3/marks", true, Marks);

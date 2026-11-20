@@ -1,8 +1,10 @@
-use crate::{endpoints::Endpoint, subjects::Subjects};
+use crate::{endpoints::macros::new_endpoint, subjects::Subjects};
 use std::marker::PhantomData;
 
-pub const SUBJECTS_ENDPOINT: Endpoint<Subjects, ()> = Endpoint::Get {
-    url: "/api/3/subjects",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_SUBJECTS_ENDPOINT,
+    Get,
+    "/api/3/subjects",
+    true,
+    Subjects
+);

@@ -1,65 +1,83 @@
 use crate::{
-    endpoints::{ContentType, Endpoint},
+    endpoints::macros::new_endpoint,
     gdpr::{Commissioners, Consents},
 };
 use std::marker::PhantomData;
 
-pub const SEND_GDPR_OBJECTION_ENDPOINT: Endpoint<(), String> = Endpoint::Post {
-    url: "/api/3/gdpr/commissioner/send-objection",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    POST_GDPR_OBJECTION_ENDPOINT,
+    Post,
+    "/api/3/gdpr/commissioner/send-objection",
+    true,
+    (),
+    String
+);
 
-pub const GDPR_CONSENT_REVOKE_ENDPOINT: Endpoint<(), ()> = Endpoint::Put {
-    url: "/api/3/gdpr/consent/{id}/revoke-request",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    PUT_GDPR_CONSENT_REVOKE_ENDPOINT,
+    Put,
+    "/api/3/gdpr/consent/{id}/revoke-request",
+    true,
+    (),
+    ()
+);
 
-pub const GDPR_CONSENT_AGREE_ENDPOINT: Endpoint<(), ()> = Endpoint::Put {
-    url: "/api/3/gdpr/consent/{id}/agree",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    PUT_GDPR_CONSENT_AGREE_ENDPOINT,
+    Put,
+    "/api/3/gdpr/consent/{id}/agree",
+    true,
+    (),
+    ()
+);
 
-pub const GDPR_CONSENT_DISAGREE_ENDPOINT: Endpoint<(), ()> = Endpoint::Put {
-    url: "/api/3/gdpr/consent/{id}/disagree",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+new_endpoint!(
+    PUT_GDPR_CONSENT_DISAGREE_ENDPOINT,
+    Put,
+    "/api/3/gdpr/consent/{id}/disagree",
+    true,
+    (),
+    ()
+);
 
-pub const GDPR_CONSENTS_COUNT_ENDPOINT: Endpoint<i64, ()> = Endpoint::Get {
-    url: "/api/3/gdpr/consents/person/new",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_GDPR_CONSENTS_COUNT_ENDPOINT,
+    Get,
+    "/api/3/gdpr/consents/person/new",
+    true,
+    i64
+);
 
-pub const SEND_GDPR_REPORT_ENDPOINT: Endpoint<(), ()> = Endpoint::Post {
-    // unknown request type
-    url: "/api/3/gdpr/commissioner/send-report",
-    auth: true,
-    content_type: ContentType::Json,
-    _types: PhantomData,
-};
+// unknown request type
+new_endpoint!(
+    POST_GDPR_REPORT_ENDPOINT,
+    Post,
+    "/api/3/gdpr/commissioner/send-report",
+    true,
+    (),
+    ()
+);
 
-pub const GET_GDPR_COMMISSIONERS_ENDPOINT: Endpoint<Commissioners, ()> = Endpoint::Get {
-    url: "/api/3/gdpr/commissioners",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_GDPR_COMMISSIONERS_ENDPOINT,
+    Get,
+    "/api/3/gdpr/commissioners",
+    true,
+    Commissioners
+);
 
-pub const GET_GDPR_CHILD_CONSENTS_ENDPOINT: Endpoint<Consents, ()> = Endpoint::Get {
-    url: "/api/3/gdpr/consents/person/child",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_GDPR_CHILD_CONSENTS_ENDPOINT,
+    Get,
+    "/api/3/gdpr/consents/person/child",
+    true,
+    Consents
+);
 
-pub const GET_GDPR_CONSENTS_ENDPOINT: Endpoint<Consents, ()> = Endpoint::Get {
-    url: "/api/3/gdpr/consents/person",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_GDPR_CONSENTS_ENDPOINT,
+    Get,
+    "/api/3/gdpr/consents/person",
+    true,
+    Consents
+);

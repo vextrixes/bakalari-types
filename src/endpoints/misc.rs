@@ -1,14 +1,6 @@
-use crate::{endpoints::Endpoint, misc::ApiInfo};
+use crate::{endpoints::macros::new_endpoint, misc::ApiInfo};
 use std::marker::PhantomData;
 
-pub const API_V3_INFO_ENDPOINT: Endpoint<ApiInfo, ()> = Endpoint::Get {
-    url: "/api/3",
-    auth: false,
-    _types: PhantomData,
-};
+new_endpoint!(GET_API_V3_INFO_ENDPOINT, Get, "/api/3", false, ApiInfo);
 
-pub const APIS_INFO_ENDPOINT: Endpoint<Vec<ApiInfo>, ()> = Endpoint::Get {
-    url: "/api",
-    auth: false,
-    _types: PhantomData,
-};
+new_endpoint!(GET_APIS_INFO_ENDPOINT, Get, "/api", false, Vec<ApiInfo>);

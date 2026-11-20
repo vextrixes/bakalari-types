@@ -1,14 +1,12 @@
-use crate::{endpoints::Endpoint, user::UserInfo};
+use crate::{endpoints::macros::new_endpoint, user::UserInfo};
 use std::marker::PhantomData;
 
-pub const USER_INFO_ENDPOINT: Endpoint<UserInfo, ()> = Endpoint::Get {
-    url: "/api/3/user",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(GET_USER_INFO_ENDPOINT, Get, "/api/3/user", true, UserInfo);
 
-pub const STUDENT_AT_SCHOOL_ENDPOINT: Endpoint<bool, ()> = Endpoint::Get {
-    url: "/api/3/user/student-at-school",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_STUDENT_AT_SCHOOL_ENDPOINT,
+    Get,
+    "/api/3/user/student-at-school",
+    true,
+    bool
+);

@@ -1,17 +1,21 @@
 use crate::{
-    endpoints::Endpoint,
+    endpoints::macros::new_endpoint,
     substitutions::{SubstitutionCycles, Substitutions},
 };
 use std::marker::PhantomData;
 
-pub const SUBSTITUTIONS_ENDPOINT: Endpoint<Substitutions, ()> = Endpoint::Get {
-    url: "/api/3/substitutions",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_SUBSTITUTIONS_ENDPOINT,
+    Get,
+    "/api/3/substitutions",
+    true,
+    Substitutions
+);
 
-pub const SUBSTITUTION_CYCLES_ENDPOINT: Endpoint<SubstitutionCycles, ()> = Endpoint::Get {
-    url: "/api/3/substitutions/cycles",
-    auth: true,
-    _types: PhantomData,
-};
+new_endpoint!(
+    GET_SUBSTITUTION_CYCLES_ENDPOINT,
+    Get,
+    "/api/3/substitutions/cycles",
+    true,
+    SubstitutionCycles
+);
