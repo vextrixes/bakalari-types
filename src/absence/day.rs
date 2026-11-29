@@ -1,9 +1,11 @@
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct Day {
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub unsolved: u16,
     pub ok: u16,

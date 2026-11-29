@@ -4,8 +4,9 @@ use crate::{
 };
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct Record {
     pub id: String,
@@ -21,6 +22,7 @@ pub struct Record {
     pub private_notice: Option<String>,
     pub theme: Option<String>,
     pub week_theme: Option<String>,
+    #[schema(value_type = String, format = DateTime)]
     pub date: DateTime<FixedOffset>,
     pub hour_caption: Option<String>,
     pub subject: Option<StdTypeAbbrevNullable>,

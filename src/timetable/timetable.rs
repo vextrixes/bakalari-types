@@ -3,8 +3,9 @@ use crate::{
     timetable::{Day, Group, Hour},
 };
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct Timetable {
     pub hours: Vec<Hour>,

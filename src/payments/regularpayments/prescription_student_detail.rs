@@ -1,10 +1,9 @@
 use crate::payments::PaymentsTeacherStudentStatus;
-use crate::payments::regularpayments::{
-    PrescriptionDocumentLine, PrescriptionRegulationLine,
-};
+use crate::payments::regularpayments::{PrescriptionDocumentLine, PrescriptionRegulationLine};
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "PascalCase")]
 pub struct PrescriptionStudentDetail {
     pub id: i64,

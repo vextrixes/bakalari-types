@@ -3,8 +3,9 @@ use crate::{
     marking::{Header, Mark},
 };
 use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename = "PascalCase")]
 pub struct AtomMarks {
     pub read_only: bool,
