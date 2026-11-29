@@ -49,6 +49,7 @@ pub mod openapi {
         get,  
         path = "/canexcuse/{studentId}",
         tag = "absence",
+        security(("bearerAuth" = [])),
         responses(        
             (
                 status = 200, 
@@ -71,6 +72,7 @@ pub mod openapi {
         get, 
         path = "/student",
         tag = "absence",
+        security(("bearerAuth" = [])),
         responses(
             (
                 status = 200, 
@@ -91,6 +93,7 @@ pub mod openapi {
         get, 
         path = "/student/{studentId}",
         tag = "absence",
+        security(("bearerAuth" = [])),
         responses(
             (
                 status = 200, 
@@ -113,6 +116,7 @@ pub mod openapi {
         put, 
         path = "/student/{studentId}",
         tag = "absence",
+        security(("bearerAuth" = [])),
         responses(
             (
                 status = 200, 
