@@ -1,4 +1,6 @@
 mod absence;
+#[cfg(feature = "OpenAPI")]
+mod apidoc;
 mod authentication;
 mod classbook;
 #[allow(clippy::module_inception)]
@@ -19,6 +21,8 @@ mod user;
 mod web_modules;
 
 pub use absence::*;
+#[cfg(feature = "OpenAPI")]
+pub use apidoc::*;
 pub use authentication::*;
 pub use classbook::*;
 pub use endpoints::*;
