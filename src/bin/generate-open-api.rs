@@ -7,8 +7,15 @@ fn main() {
             openapi::{ServerBuilder, ServerVariableBuilder},
         };
 
-        let server = ServerBuilder::new()
+        let https_server = ServerBuilder::new()
             .url("https://{host}")
+            .parameter(
+                "host",
+                ServerVariableBuilder::new().default_value("api.example.com"),
+            )
+            .build();
+        let http_server = ServerBuilder::new()
+            .url("http://{host}")
             .parameter(
                 "host",
                 ServerVariableBuilder::new().default_value("api.example.com"),
@@ -16,7 +23,7 @@ fn main() {
             .build();
 
         let mut api = ApiDoc::openapi();
-        api.servers = Some(vec![server]);
+        api.servers = Some(vec![http_server, https_server]);
         let json = api.to_pretty_json().unwrap();
         println!("{json}");
     }
