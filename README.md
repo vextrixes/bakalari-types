@@ -14,5 +14,5 @@ The crate provides models and endpoint definitions for areas such as authenticat
 
 # OpenAPI generation
 
-To generate the OpenAPI schema run `cargo r --bin generate-open-api --features=OpenAPI`.\
+To generate the OpenAPI schema run `cargo r --bin generate-open-api --features=OpenAPI -q`.\
 The schema will be outputed as stdout output so you can redirect it in your shell.
