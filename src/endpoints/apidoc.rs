@@ -65,9 +65,6 @@ impl Modify for BearerAddon {
       (path = "/api/3/user", api = UserApi),
       (path = "/api/3", api = WebModulesApi)
     ),
-    tags(
-       (name = "absence", description = "Absence"),
-    ),
     external_docs(
         url = "https://github.com/bakalari-api/bakalari-api-v3",
         description = "Bakaláři API verze 3"

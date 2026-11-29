@@ -20,4 +20,8 @@ fn main() {
         let json = api.to_pretty_json().unwrap();
         println!("{json}");
     }
+    #[cfg(not(feature = "OpenAPI"))]
+    {
+        eprintln!("OpenAPI feature not enabled")
+    }
 }
