@@ -46,38 +46,38 @@ pub mod openapi {
     use utoipa::OpenApi;
 
     #[utoipa::path(
-        get,  
+        get,
         path = "/canexcuse/{studentId}",
         tag = "absence",
         security(("bearerAuth" = [])),
-        responses(        
+        responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = bool
             )
         ),
-        params(    
+        params(
             (
-                "studentId" = String, 
+                "studentId" = String,
                 description = "Student Id"
             )
         )
-        )
+    )
     ]
     fn get_can_student_excuse_absence_path() {}
 
     #[utoipa::path(
-        get, 
+        get,
         path = "/student",
         tag = "absence",
         security(("bearerAuth" = [])),
         responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = AbsenceOverviewResponse
             )
         )
@@ -90,21 +90,21 @@ pub mod openapi {
     pub struct AbsenceApi; //api/3/absence
 
     #[utoipa::path(
-        get, 
+        get,
         path = "/student/{studentId}",
         tag = "absence",
         security(("bearerAuth" = [])),
         responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = StudentTimetableAbsenceResponse
             )
-        ),            
-        params(    
+        ),
+        params(
             (
-                "studentId" = String, 
+                "studentId" = String,
                 description = "Student Id"
             )
         )
@@ -113,21 +113,21 @@ pub mod openapi {
     fn get_student_timetable_with_absences_path() {}
 
     #[utoipa::path(
-        put, 
+        put,
         path = "/student/{studentId}",
         tag = "absence",
         security(("bearerAuth" = [])),
         responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = ExcuseAbsenceResponse
             )
         ),
-        params(    
+        params(
             (
-                "studentId" = String, 
+                "studentId" = String,
                 description = "Student Id"
             )
         )

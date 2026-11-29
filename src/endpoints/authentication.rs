@@ -37,7 +37,7 @@ pub mod openapi {
     use utoipa::OpenApi;
 
     #[utoipa::path(
-        post, 
+        post,
         path = "api/login",
         tag = "auth",
         request_body(
@@ -46,9 +46,9 @@ pub mod openapi {
         ),
         responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = LoginSuccess
             )
         )
@@ -57,14 +57,14 @@ pub mod openapi {
     fn post_login_path() {}
 
     #[utoipa::path(
-        get, 
+        get,
         path = ".well-known/openid-configuration",
         tag = "auth",
         responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = OpenIdDiscovery
             )
         )
@@ -73,15 +73,15 @@ pub mod openapi {
     fn get_open_id_discovery_path() {}
 
     #[utoipa::path(
-        get, 
-        path = ".api/3/logintoken",
+        get,
+        path = "api/3/logintoken",
         tag = "auth",
         security(("bearerAuth" = [])),
         responses(
             (
-                status = 200, 
-                description = "success", 
-                content_type = "application/json", 
+                status = 200,
+                description = "success",
+                content_type = "application/json",
                 body = String
             )
         )

@@ -53,3 +53,155 @@ new_endpoint!(
     true,
     Vec<Atom>
 );
+
+#[cfg(feature = "OpenAPI")]
+#[allow(unused)]
+pub mod openapi {
+    use crate::marking::{Atom, AtomMarks, HeaderDefinitions, HeaderOptions, SaveMarkRequest};
+    use utoipa::OpenApi;
+
+    #[utoipa::path(
+        post,
+        path = "/atoms/{atomId}/headers",
+        tag = "marking",
+        security(("bearerAuth" = [])),
+        params(
+            (
+                "atomId" = String,
+                description = "Atom Id"
+            )
+        ),
+        request_body(
+            content = HeaderDefinitions,
+            content_type = "application/json"
+        ),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = HeaderDefinitions
+            )
+        )
+    )
+    ]
+    fn post_classification_header() {}
+
+    #[utoipa::path(
+        get,
+        path = "/atom/{atomId}/headerOptions",
+        tag = "marking",
+        security(("bearerAuth" = [])),
+        params(
+            (
+                "atomId" = String,
+                description = "Atom Id"
+            )
+        ),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = HeaderOptions
+            )
+        )
+    )
+    ]
+    fn get_header_options() {}
+
+    #[utoipa::path(
+        get,
+        path = "/atoms/{atomId}/headers",
+        tag = "marking",
+        security(("bearerAuth" = [])),
+        params(
+            (
+                "atomId" = String,
+                description = "Atom Id"
+            )
+        ),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = HeaderDefinitions
+            )
+        )
+    )
+    ]
+    fn get_marking_header_definitions() {}
+
+    #[utoipa::path(
+        get,
+        path = "/marks/{atomId}",
+        tag = "marking",
+        security(("bearerAuth" = [])),
+        params(
+            (
+                "atomId" = String,
+                description = "Atom Id"
+            )
+        ),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = AtomMarks
+            )
+        )
+    )
+    ]
+    fn get_atom_marks() {}
+
+    #[utoipa::path(
+        post,
+        path = "/marks/{atomId}",
+        tag = "marking",
+        security(("bearerAuth" = [])),
+        params(
+            (
+                "atomId" = String,
+                description = "Atom Id"
+            )
+        ),
+        request_body(
+            content = SaveMarkRequest,
+            content_type = "application/json"
+        ),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = AtomMarks
+            )
+        )
+    )
+    ]
+    fn post_mark() {}
+
+    #[utoipa::path(
+        get,
+        path = "/atoms",
+        tag = "marking",
+        security(("bearerAuth" = [])),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = Vec<Atom>
+            )
+        )
+    )
+    ]
+    fn get_mark_atoms() {}
+
+    #[derive(OpenApi)]
+    #[openapi(paths(
+        post_classification_header,
+        get_header_options,
+        get_marking_header_definitions,
+        get_atom_marks,
+        post_mark,
+        get_mark_atoms
+    ))]
+    pub struct MarkingApi;
+}

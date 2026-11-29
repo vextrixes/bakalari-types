@@ -1,3 +1,5 @@
+#![allow(ambiguous_glob_reexports)]
+
 mod absence;
 #[cfg(feature = "OpenAPI")]
 mod apidoc;

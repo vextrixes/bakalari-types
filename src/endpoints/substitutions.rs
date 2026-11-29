@@ -19,3 +19,46 @@ new_endpoint!(
     true,
     SubstitutionCycles
 );
+
+#[cfg(feature = "OpenAPI")]
+#[allow(unused)]
+pub mod openapi {
+    use crate::substitutions::{SubstitutionCycles, Substitutions};
+    use utoipa::OpenApi;
+
+    #[utoipa::path(
+        get,
+        path = "",
+        tag = "substitutions",
+        security(("bearerAuth" = [])),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = Substitutions
+            )
+        )
+    )
+    ]
+    fn get_substitutions() {}
+
+    #[utoipa::path(
+        get,
+        path = "/cycles",
+        tag = "substitutions",
+        security(("bearerAuth" = [])),
+        responses(
+            (
+                status = 200,
+                description = "success",
+                body = SubstitutionCycles
+            )
+        )
+    )
+    ]
+    fn get_substitution_cycles() {}
+
+    #[derive(OpenApi)]
+    #[openapi(paths(get_substitutions, get_substitution_cycles))]
+    pub struct SubstitutionsApi;
+}
