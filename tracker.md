@@ -21,7 +21,7 @@
 - [x] user
 
 # Libary features
-- [ ] OpenApi schema generation
+- [x] OpenApi schema generation
 - [ ] documentation
 - [ ] tests
 - [ ] constructors

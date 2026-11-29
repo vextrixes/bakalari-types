@@ -2,6 +2,9 @@
 name = "bakalari-types"
 version = "0.1.0"
 edition = "2024"
+authors = ["vextrixes"]
+repository = "https://github.com/vextrixes/bakalari-types"
+license = "MIT"
 
 [dependencies]
 chrono = { version = "0.4.45", features = ["serde"] }
