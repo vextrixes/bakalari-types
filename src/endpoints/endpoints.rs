@@ -64,7 +64,7 @@ pub(crate) mod macros {
         };
         ($name:ident, Put, $url:literal, $auth:literal, $response:ty, $request:ty) => {
             pub const $name: crate::endpoints::Endpoint<$response, $request> =
-                crate::endpoints::Endpoint::Post {
+                crate::endpoints::Endpoint::Put {
                     url: $url,
                     auth: $auth,
                     content_type: crate::endpoints::ContentType::Json,
