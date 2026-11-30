@@ -2,7 +2,7 @@ use crate::classbook::TimetableHour;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "PascalCase")]
 pub struct StudentTimetable {
     pub id: String,

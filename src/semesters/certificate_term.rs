@@ -3,7 +3,7 @@ use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "PascalCase")]
 pub struct CertificateTerm {
     pub final_marks: Option<Vec<FinalMark>>,
@@ -24,7 +24,7 @@ pub struct CertificateTerm {
     pub certificate_date: Option<DateTime<FixedOffset>>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "PascalCase")]
 pub struct CertificateTerms {
     pub certificate_terms: Vec<CertificateTerm>,

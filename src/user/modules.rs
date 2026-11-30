@@ -48,44 +48,58 @@ pub enum Module {
     WebBased { rights: Vec<WebBasedRights> },
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+impl Default for Module {
+    fn default() -> Self {
+        Self::Unknown {
+            rights: Default::default(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum AbsenceRights {
+    #[default]
     ShowAbsence,
     ShowAbsencePercentage,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum AccessSystemRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum ApplicationRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum CampaignRights {
+    #[default]
     ShowCampaign,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum ClassbookRights {
     CanExcuseAbsence,
     EditClassBook,
+    #[default]
     ShowClassBook,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum EmergencyRights {
+    #[default]
     CanAccessEmergency,
     CanBeEmergencyParticipant,
     CanManageEmergencies,
@@ -94,33 +108,37 @@ pub enum EmergencyRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum EventsRights {
+    #[default]
     ShowEvents,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum GdprRights {
     ShowChildConsents,
     ShowCommissioners,
+    #[default]
     ShowOwnConsents,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum HomeworksRights {
+    #[default]
     ShowHomeworks,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum KomensRights {
     SendAttachments,
     SendMessageAsDirector,
+    #[default]
     SendMessages,
     ShowApologyMessages,
     ShowNoticeBoardMessages,
@@ -132,27 +150,30 @@ pub enum KomensRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum MarkingRights {
     EditMarks,
+    #[default]
     ShowMarking,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum MarksRights {
     CanConfirmClassification,
     PredictMarks,
     ShowFinalMarks,
     ShowManners,
+    #[default]
     ShowMarks,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum PaymentsRights {
+    #[default]
     ClassFundEnabled,
     ClassFundPaymentsEnabled,
     RegularPaymentsEnabled,
@@ -161,54 +182,62 @@ pub enum PaymentsRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum SemesterRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum SubjectsRights {
     ShowSubjectThemes,
+    #[default]
     ShowSubjects,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum SubstitutionsRights {
+    #[default]
     ShowSubstitutions,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum TeachingRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum TimetableRights {
+    #[default]
     ShowTimetable,
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum UnknownRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum UserAccountRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum WebBasedRights {
+    #[default]
     #[serde(other)]
     Unknown,
 }

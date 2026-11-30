@@ -2,7 +2,7 @@ use crate::common_types::StdType;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename = "PascalCase")]
 pub struct Atom {
     pub id: String,

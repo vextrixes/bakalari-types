@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "snake_case")]
 pub struct LoginSuccess {
     #[serde(rename = "bak:UserId")]
@@ -16,7 +16,7 @@ pub struct LoginSuccess {
     pub app_version: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)] // TODO: evaluate removing or changing debug here
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)] // TODO: evaluate removing or changing debug here
 #[serde(rename_all = "snake_case")]
 pub struct LoginRequest {
     pub client_id: String,
@@ -25,8 +25,9 @@ pub struct LoginRequest {
     pub password: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum TokenType {
+    #[default]
     Bearer,
 }
