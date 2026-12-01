@@ -68,6 +68,7 @@ pub enum AbsenceRights {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
 pub enum AccessSystemRights {
     #[default]
+    CanShowStudentPresentAtSchool,
     #[serde(other)]
     Unknown,
 }
