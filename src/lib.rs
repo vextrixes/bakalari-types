@@ -2,6 +2,7 @@ pub mod absence;
 pub mod authentication;
 pub mod classbook;
 pub mod common_types;
+#[cfg(feature = "Endpoints")]
 pub mod endpoints;
 pub mod events;
 pub mod gdpr;

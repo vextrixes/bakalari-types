@@ -19,7 +19,7 @@ pub mod openapi {
 
     #[utoipa::path(
         get,
-        path = "/",
+        path = "",
         tag = "user",
         security(("bearerAuth" = [])),
         responses(

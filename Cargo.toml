@@ -17,4 +17,5 @@ name = "generate-open-api"
 required-features = ["OpenAPI"]
 
 [features]
-OpenAPI = []
+OpenAPI = ["Endpoints"]
+Endpoints = []

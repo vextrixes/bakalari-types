@@ -21,8 +21,9 @@ pub struct LoginSuccess {
 pub struct LoginRequest {
     pub client_id: String,
     pub grant_type: String,
-    pub username: String,
-    pub password: String,
+    pub username: Option<String>,
+    pub password: Option<String>,
+    pub refresh_token: Option<String>
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
