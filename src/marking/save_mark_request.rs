@@ -1,14 +1,14 @@
 use crate::marks::ConfirmationStatus;
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename = "PascalCase")]
 pub struct SaveMarkRequest {
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub mark_date: DateTime<FixedOffset>,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub publish_date: Option<DateTime<FixedOffset>>,
     pub teacher_id: Option<String>, //check nullability
     pub header_id: String,

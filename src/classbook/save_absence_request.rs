@@ -1,9 +1,9 @@
 use crate::absence::AbsentType;
 use chrono::NaiveDateTime;
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct SaveAbsenceRequest {
     pub notice: Option<String>,
@@ -14,6 +14,6 @@ pub struct SaveAbsenceRequest {
     pub hour_id: String,
     pub start: i64,
     pub duration: i64,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub date: NaiveDateTime, //Wierd idk why
 }

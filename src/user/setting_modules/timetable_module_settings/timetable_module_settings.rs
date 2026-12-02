@@ -3,9 +3,9 @@ use crate::user::{
     TimetableSettingsHourDefinition,
 };
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct TimetableModuleSettings {
     #[serde(rename = "$type")]

@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "snake_case")]
 pub struct LoginSuccess {
     #[serde(rename = "bak:UserId")]
@@ -16,17 +16,19 @@ pub struct LoginSuccess {
     pub app_version: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)] // TODO: evaluate removing or changing debug here
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))] // TODO: evaluate removing or changing debug here
 #[serde(rename_all = "snake_case")]
 pub struct LoginRequest {
     pub client_id: String,
     pub grant_type: String,
     pub username: Option<String>,
     pub password: Option<String>,
-    pub refresh_token: Option<String>
+    pub refresh_token: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum TokenType {
     #[default]

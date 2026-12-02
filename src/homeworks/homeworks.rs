@@ -1,16 +1,16 @@
 use crate::{common_types::StdType, misc::AttachmentInfo};
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct Homework {
     #[serde(rename = "ID")]
     pub id: String,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub date_start: DateTime<FixedOffset>,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub date_end: DateTime<FixedOffset>,
     pub content: String,
     pub notice: Option<String>,
@@ -26,7 +26,8 @@ pub struct Homework {
     pub finished: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct Homeworks {
     pub homeworks: Vec<Homework>,

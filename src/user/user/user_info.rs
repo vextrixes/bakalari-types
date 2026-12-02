@@ -3,9 +3,9 @@ use crate::{
     user::{Module, ModulesSettings, SchoolType, StudentUserInfo, UserType},
 };
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct UserInfo {
     #[serde(rename = "UserUID")]

@@ -4,31 +4,32 @@ use crate::{
 };
 use chrono::{DateTime, FixedOffset};
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct Consent {
     pub id: i64,
     pub person_type: UserType,
     pub person_id: String,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub created: DateTime<FixedOffset>,
     pub validity: Validity,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub valid_from: DateTime<FixedOffset>,
     pub state: ConsentState,
     pub title: Option<String>,
     pub personal_data: Option<String>,
     pub usage_purpose: Option<String>,
-    #[schema(value_type = String, format = DateTime)]
+    #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]
     pub valid_to: Option<DateTime<FixedOffset>>,
     pub valid_years: Option<i64>,
     pub rights: Option<ConsentRights>,
     pub body: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct Consents {
     pub person_consents: Vec<Consent>,

@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(tag = "Module")]
 pub enum Module {
     #[serde(rename_all = "PascalCase")]
@@ -56,7 +56,8 @@ impl Default for Module {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum AbsenceRights {
     #[default]
     ShowAbsence,
@@ -65,7 +66,8 @@ pub enum AbsenceRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum AccessSystemRights {
     #[default]
     CanShowStudentPresentAtSchool,
@@ -73,14 +75,16 @@ pub enum AccessSystemRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum ApplicationRights {
     #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum CampaignRights {
     #[default]
     ShowCampaign,
@@ -88,7 +92,8 @@ pub enum CampaignRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum ClassbookRights {
     CanExcuseAbsence,
     EditClassBook,
@@ -98,7 +103,8 @@ pub enum ClassbookRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum EmergencyRights {
     #[default]
     CanAccessEmergency,
@@ -109,7 +115,8 @@ pub enum EmergencyRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum EventsRights {
     #[default]
     ShowEvents,
@@ -117,7 +124,8 @@ pub enum EventsRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum GdprRights {
     ShowChildConsents,
     ShowCommissioners,
@@ -127,7 +135,8 @@ pub enum GdprRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum HomeworksRights {
     #[default]
     ShowHomeworks,
@@ -135,7 +144,8 @@ pub enum HomeworksRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum KomensRights {
     SendAttachments,
     SendMessageAsDirector,
@@ -151,7 +161,8 @@ pub enum KomensRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum MarkingRights {
     EditMarks,
     #[default]
@@ -160,7 +171,8 @@ pub enum MarkingRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum MarksRights {
     CanConfirmClassification,
     PredictMarks,
@@ -172,7 +184,8 @@ pub enum MarksRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum PaymentsRights {
     #[default]
     ClassFundEnabled,
@@ -183,14 +196,16 @@ pub enum PaymentsRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum SemesterRights {
     #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum SubjectsRights {
     ShowSubjectThemes,
     #[default]
@@ -199,7 +214,8 @@ pub enum SubjectsRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum SubstitutionsRights {
     #[default]
     ShowSubstitutions,
@@ -207,14 +223,16 @@ pub enum SubstitutionsRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum TeachingRights {
     #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum TimetableRights {
     #[default]
     ShowTimetable,
@@ -222,21 +240,24 @@ pub enum TimetableRights {
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum UnknownRights {
     #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum UserAccountRights {
     #[default]
     #[serde(other)]
     Unknown,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 pub enum WebBasedRights {
     #[default]
     #[serde(other)]
