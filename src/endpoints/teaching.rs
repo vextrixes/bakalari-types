@@ -1,12 +1,11 @@
-use crate::{endpoints::macros::new_endpoint, teaching::Teaching};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_TEACHING_ENDPOINT,
+    get_teaching,
     Get,
     "/api/3/subjects/themes/{subjectId}",
     true,
-    Teaching
+    crate::teaching::Teaching
 );
 
 #[cfg(feature = "OpenAPI")]

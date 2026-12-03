@@ -1,10 +1,14 @@
-use crate::{endpoints::macros::new_endpoint, user::UserInfo};
-use std::marker::PhantomData;
-
-new_endpoint!(GET_USER_INFO_ENDPOINT, Get, "/api/3/user", true, UserInfo);
+use crate::endpoints::macros::new_endpoint;
+new_endpoint!(
+    get_user_info,
+    Get,
+    "/api/3/user",
+    true,
+    crate::user::UserInfo
+);
 
 new_endpoint!(
-    GET_STUDENT_AT_SCHOOL_ENDPOINT,
+    get_student_at_school,
     Get,
     "/api/3/user/student-at-school",
     true,

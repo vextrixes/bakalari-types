@@ -1,23 +1,19 @@
-use crate::{
-    endpoints::macros::new_endpoint,
-    semesters::{CertificateTerms, PedagogicalMeasures},
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_CERTIFICATE_TERMS_ENDPOINT,
+    get_certificate_terms,
     Get,
     "/api/3/marks/final",
     true,
-    CertificateTerms
+    crate::semesters::CertificateTerms
 );
 
 new_endpoint!(
-    GET_PEDAGOGICAL_MEASURES_ENDPOINT,
+    get_pedagogical_measures,
     Get,
     "/api/3/marks/measures",
     true,
-    PedagogicalMeasures
+    crate::semesters::PedagogicalMeasures
 );
 
 #[cfg(feature = "OpenAPI")]

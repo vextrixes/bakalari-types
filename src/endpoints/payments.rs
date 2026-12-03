@@ -1,128 +1,115 @@
-use crate::{
-    endpoints::macros::new_endpoint,
-    payments::{
-        classfund::{
-            Monthly, PaymentInfo, Summary, TeacherDocumentDetail, TeacherDocumentsMonthly,
-            TeacherStudentsItem, TeacherSummary,
-        },
-        regularpayments::{
-            Payment, PaymentDetail, PaymentsSummary, Prescription, PrescriptionDetail,
-            PrescriptionStudent, PrescriptionStudentDetail,
-        },
-    },
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_CLASS_FUND_PAYMENT_INFO_ENDPOINT,
+    get_class_fund_payment_info,
     Get,
     "/api/3/payments/classfund/paymentsinfo",
     true,
-    PaymentInfo
+    crate::payments::classfund::PaymentInfo
 );
 
 new_endpoint!(
-    GET_EGULAR_PAYMENTS_INFO_ENDPOINT,
+    get_egular_payments_info,
     Get,
     "/api/3/payments/regularpayments",
     true,
-    Vec<Payment>
+    Vec<crate::payments::regularpayments::Payment>
 );
 
 new_endpoint!(
-    GET_REGULAR_PAYMENTS_SUMMARY_ENDPOINT,
+    get_regular_payments_summary,
     Get,
     "/api/3/payments/regularpayments/summary",
     true,
-    PaymentsSummary
+    crate::payments::regularpayments::PaymentsSummary
 );
 
 new_endpoint!(
-    GET_CLASS_FUND_INFO_ENDPOINT,
+    get_class_fund_info,
     Get,
     "/api/3/payments/classfund",
     true,
-    Vec<Monthly>
+    Vec<crate::payments::classfund::Monthly>
 );
 
 new_endpoint!(
-    GET_CLASS_FUND_SUMMARY_ENDPOINT,
+    get_class_fund_summary,
     Get,
     "/api/3/payments/classfund/summary",
     true,
-    Summary
+    crate::payments::classfund::Summary
 );
 
 new_endpoint!(
-    GET_REGULAR_PAYMENT_DETAIL_ENDPOINT,
+    get_regular_payment_detail,
     Get,
     "/api/3/payments/regularpayments/detail/{paymentId}",
     true,
-    PaymentDetail
+    crate::payments::regularpayments::PaymentDetail
 );
 
 new_endpoint!(
-    GET_CLASS_FUND_TEACHER_DOCUMENT_DETAIL_ENDPOINT,
+    get_class_fund_teacher_document_detail,
     Get,
     "/api/3/payments/classfund/teacher/document/detail/{documentId}",
     true,
-    TeacherDocumentDetail
+    crate::payments::classfund::TeacherDocumentDetail
 );
 
 new_endpoint!(
-    GET_REGULAR_PRESCRIPTIONS_ENDPOINT,
+    get_regular_prescriptions,
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions",
     true,
-    Vec<Prescription>
+    Vec<crate::payments::regularpayments::Prescription>
 );
 
 new_endpoint!(
-    GET_CLASS_FUND_TEACHER_STUDENTS_ENDPOINT,
+    get_class_fund_teacher_students,
     Get,
     "/api/3/payments/classfund/teacher/students/{classId}",
     true,
-    Vec<TeacherStudentsItem>
+    Vec<crate::payments::classfund::TeacherStudentsItem>
 );
 
 new_endpoint!(
-    GET_CLASS_FUND_TEACHER_DOCUMENTS_ENDPOINT,
+    get_class_fund_teacher_documents,
     Get,
     "/api/3/payments/classfund/teacher/documents/{classId}",
     true,
-    Vec<TeacherDocumentsMonthly>
+    Vec<crate::payments::classfund::TeacherDocumentsMonthly>
 );
 
 new_endpoint!(
-    GET_CLASS_FUND_TEACHER_SUMMARY_ENDPOINT,
+    get_class_fund_teacher_summary,
     Get,
     "/api/3/payments/classfund/teacher/summary",
     true,
-    TeacherSummary
+    crate::payments::classfund::TeacherSummary
 );
 
 new_endpoint!(
-    GET_REGULAR_PRESCRIPTION_DETAIL_ENDPOINT,
+    get_regular_prescription_detail,
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}",
     true,
-    PrescriptionDetail
+    crate::payments::regularpayments::PrescriptionDetail
 );
 
 new_endpoint!(
-    GET_REGULAR_PRESCRIPTION_STUDENT_DETAIL_ENDPOINT,
+    get_regular_prescription_student_detail,
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}/students/{studentId}",
     true,
-    PrescriptionStudentDetail
+    crate::payments::regularpayments::PrescriptionStudentDetail
 );
 
 new_endpoint!(
-    GET_REGULAR_PRESCRIPTION_STUDENTS_ENDPOINT,
+    get_regular_prescription_students,
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}/students",
     true,
-    Vec<PrescriptionStudent>
+    Vec<crate::payments::regularpayments::PrescriptionStudent>
 );
 
 #[cfg(feature = "OpenAPI")]

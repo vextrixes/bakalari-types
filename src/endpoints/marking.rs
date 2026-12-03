@@ -1,57 +1,53 @@
-use crate::{
-    endpoints::macros::new_endpoint,
-    marking::{Atom, AtomMarks, HeaderDefinitions, HeaderOptions, SaveMarkRequest},
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    POST_CLASSIFICATION_HEADER_ENDPOINT,
+    post_classification_header,
     Post,
     "/api/3/marking/atoms/{atomId}/headers",
     true,
-    HeaderDefinitions,
-    HeaderDefinitions
+    crate::marking::HeaderDefinitions,
+    crate::marking::HeaderDefinitions
 );
 
 new_endpoint!(
-    GET_HEADER_OPTIONS_ENDPOINT,
+    get_header_options,
     Get,
     "/api/3/marking/atom/{atomId}/headerOptions",
     true,
-    HeaderOptions
+    crate::marking::HeaderOptions
 );
 
 new_endpoint!(
-    GET_MARKING_HEADER_DEFINITIONS_ENDPOINT,
+    get_marking_header_definitions,
     Get,
     "/api/3/marking/atoms/{atomId}/headers",
     true,
-    HeaderDefinitions
+    crate::marking::HeaderDefinitions
 );
 
 new_endpoint!(
-    GET_ATOM_MARKS_ENDPOINT,
+    get_atom_marks,
     Get,
     "/api/3/marking/marks/{atomId}",
     true,
-    AtomMarks
+    crate::marking::AtomMarks
 );
 
 new_endpoint!(
-    POST_MARK_ENDPOINT,
+    post_mark,
     Post,
     "/api/3/marking/marks/{atomId}",
     true,
-    AtomMarks,
-    SaveMarkRequest
+    crate::marking::AtomMarks,
+    crate::marking::SaveMarkRequest
 );
 
 new_endpoint!(
-    GET_MARK_ATOMS_ENDPOINT,
+    get_mark_atoms,
     Get,
     "/api/3/marking/atoms",
     true,
-    Vec<Atom>
+    Vec<crate::marking::Atom>
 );
 
 #[cfg(feature = "OpenAPI")]

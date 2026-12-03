@@ -1,11 +1,7 @@
-use crate::{
-    endpoints::macros::new_endpoint,
-    gdpr::{Commissioners, Consents},
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    POST_GDPR_OBJECTION_ENDPOINT,
+    post_gdpr_objection,
     Post,
     "/api/3/gdpr/commissioner/send-objection",
     true,
@@ -14,7 +10,7 @@ new_endpoint!(
 );
 
 new_endpoint!(
-    PUT_GDPR_CONSENT_REVOKE_ENDPOINT,
+    put_gdpr_consent_revoke,
     Put,
     "/api/3/gdpr/consent/{id}/revoke-request",
     true,
@@ -23,7 +19,7 @@ new_endpoint!(
 );
 
 new_endpoint!(
-    PUT_GDPR_CONSENT_AGREE_ENDPOINT,
+    put_gdpr_consent_agree,
     Put,
     "/api/3/gdpr/consent/{id}/agree",
     true,
@@ -32,7 +28,7 @@ new_endpoint!(
 );
 
 new_endpoint!(
-    PUT_GDPR_CONSENT_DISAGREE_ENDPOINT,
+    put_gdpr_consent_disagree,
     Put,
     "/api/3/gdpr/consent/{id}/disagree",
     true,
@@ -41,7 +37,7 @@ new_endpoint!(
 );
 
 new_endpoint!(
-    GET_GDPR_CONSENTS_COUNT_ENDPOINT,
+    get_gdpr_consents_count,
     Get,
     "/api/3/gdpr/consents/person/new",
     true,
@@ -50,7 +46,7 @@ new_endpoint!(
 
 // unknown request type
 new_endpoint!(
-    POST_GDPR_REPORT_ENDPOINT,
+    post_gdpr_report,
     Post,
     "/api/3/gdpr/commissioner/send-report",
     true,
@@ -59,27 +55,27 @@ new_endpoint!(
 );
 
 new_endpoint!(
-    GET_GDPR_COMMISSIONERS_ENDPOINT,
+    get_gdpr_commissioners,
     Get,
     "/api/3/gdpr/commissioners",
     true,
-    Commissioners
+    crate::gdpr::Commissioners
 );
 
 new_endpoint!(
-    GET_GDPR_CHILD_CONSENTS_ENDPOINT,
+    get_gdpr_child_consents,
     Get,
     "/api/3/gdpr/consents/person/child",
     true,
-    Consents
+    crate::gdpr::Consents
 );
 
 new_endpoint!(
-    GET_GDPR_CONSENTS_ENDPOINT,
+    get_gdpr_consents,
     Get,
     "/api/3/gdpr/consents/person",
     true,
-    Consents
+    crate::gdpr::Consents
 );
 
 #[cfg(feature = "OpenAPI")]

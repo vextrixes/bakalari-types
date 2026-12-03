@@ -1,9 +1,20 @@
-use crate::{endpoints::macros::new_endpoint, misc::ApiInfo};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
-new_endpoint!(GET_API_V3_INFO_ENDPOINT, Get, "/api/3", false, ApiInfo);
+new_endpoint!(
+    get_api_v3_info,
+    Get,
+    "/api/3",
+    false,
+    crate::misc::ApiInfo
+);
 
-new_endpoint!(GET_APIS_INFO_ENDPOINT, Get, "/api", false, Vec<ApiInfo>);
+new_endpoint!(
+    get_apis_info,
+    Get,
+    "/api",
+    false,
+    Vec<crate::misc::ApiInfo>
+);
 
 #[cfg(feature = "OpenAPI")]
 #[allow(unused)]

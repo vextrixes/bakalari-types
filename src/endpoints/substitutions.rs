@@ -1,23 +1,19 @@
-use crate::{
-    endpoints::macros::new_endpoint,
-    substitutions::{SubstitutionCycles, Substitutions},
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_SUBSTITUTIONS_ENDPOINT,
+    get_substitutions,
     Get,
     "/api/3/substitutions",
     true,
-    Substitutions
+    crate::substitutions::Substitutions
 );
 
 new_endpoint!(
-    GET_SUBSTITUTION_CYCLES_ENDPOINT,
+    get_substitution_cycles,
     Get,
     "/api/3/substitutions/cycles",
     true,
-    SubstitutionCycles
+    crate::substitutions::SubstitutionCycles
 );
 
 #[cfg(feature = "OpenAPI")]

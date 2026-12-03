@@ -1,9 +1,20 @@
-use crate::{endpoints::macros::new_endpoint, events::Events};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
-new_endpoint!(GET_EVENTS_ENDPOINT, Get, "/api/3/events", true, Events);
+new_endpoint!(
+    get_events,
+    Get,
+    "/api/3/events",
+    true,
+    crate::events::Events
+);
 
-new_endpoint!(MY_EVENTS_ENDPOINT, Get, "/api/3/events/my", true, Events);
+new_endpoint!(
+    get_my_events,
+    Get,
+    "/api/3/events/my",
+    true,
+    crate::events::Events
+);
 
 #[cfg(feature = "OpenAPI")]
 #[allow(unused)]

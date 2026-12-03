@@ -1,12 +1,11 @@
-use crate::{endpoints::macros::new_endpoint, web_modules::WebModulesResponse};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_WEBMODULES_ENDPOINT,
+    get_webmodules,
     Get,
     "/api/3/webmodule",
     true,
-    WebModulesResponse
+    crate::web_modules::WebModulesResponse
 );
 
 #[cfg(feature = "OpenAPI")]

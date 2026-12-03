@@ -1,36 +1,35 @@
-use crate::{endpoints::macros::new_endpoint, timetable::Timetable};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_PERMAMENT_TIMETABLE_ENDPOINT,
+    get_permament_timetable,
     Get,
     "/api/3/timetable/permanent",
     true,
-    Timetable
+    crate::timetable::Timetable
 );
 
 new_endpoint!(
-    GET_PERMAMENT_TIMETABLE_CLASS_ENDPOINT,
+    get_permament_timetable_class,
     Get,
     "/api/3/timetable/permanent/class/{classId}",
     true,
-    Timetable
+    crate::timetable::Timetable
 );
 
 new_endpoint!(
-    GET_WEEK_TIMETABLE_ENDPOINT,
+    get_week_timetable,
     Get,
     "/api/3/timetable/actual",
     true,
-    Timetable
+    crate::timetable::Timetable
 );
 
 new_endpoint!(
-    GET_WEEK_TIMETABLE_CLASS_ENDPOINT,
+    get_week_timetable_class,
     Get,
     "/api/3/timetable/actual/class/{classId}",
     true,
-    Timetable
+    crate::timetable::Timetable
 );
 
 #[cfg(feature = "OpenAPI")]

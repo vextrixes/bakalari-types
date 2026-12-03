@@ -1,28 +1,30 @@
-use crate::{
-    endpoints::{ContentType, macros::new_endpoint},
-    marks::Marks,
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    POST_CONFIRM_MARKS_ENDPOINT,
+    post_confirm_marks,
     Post,
     "/api/3/marks/SetClassificationConfirmation",
     true,
-    ContentType::Json,
+    crate::endpoints::ContentType::Json,
     (),
     Vec<String>
 );
 
 new_endpoint!(
-    GET_COUNT_NEW_MARKS_ENDPOINT,
+    get_count_new_marks,
     Get,
     "/api/3/marks/count-new",
     true,
     i64
 );
 
-new_endpoint!(GET_MARKS_ENDPOINT, Get, "/api/3/marks", true, Marks);
+new_endpoint!(
+    get_marks,
+    Get,
+    "/api/3/marks",
+    true,
+    crate::marks::Marks
+);
 
 #[cfg(feature = "OpenAPI")]
 #[allow(unused)]

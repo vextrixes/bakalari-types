@@ -1,8 +1,7 @@
-use crate::{endpoints::macros::new_endpoint, homeworks::Homeworks};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    GET_HOMEWORKS_COUNT_ENDPOINT,
+    get_homeworks_count,
     Get,
     "/api/3/homeworks/count-actual",
     true,
@@ -12,7 +11,7 @@ new_endpoint!(
 // ID = homework ID (String)
 // finished = homework state (bool)
 new_endpoint!(
-    GET_HOMEWORK_DONE_ENDPOINT,
+    get_homework_done,
     Get,
     "/api/3/homeworks/{id}/student-done/{finished}",
     true,
@@ -21,11 +20,11 @@ new_endpoint!(
 
 // Query 'from' and 'to' (Datetime)
 new_endpoint!(
-    GET_HOMEWORKS_ENDPOINT,
+    get_homeworks,
     Get,
     "/api/3/homeworks",
     true,
-    Homeworks
+    crate::homeworks::Homeworks
 );
 
 #[cfg(feature = "OpenAPI")]

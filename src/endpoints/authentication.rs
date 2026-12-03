@@ -1,29 +1,25 @@
-use crate::{
-    authentication::{LoginRequest, LoginSuccess, OpenIdDiscovery},
-    endpoints::{ContentType, macros::new_endpoint},
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    POST_LOGIN_ENDPOINT,
+    post_login,
     Post,
     "/api/login",
     false,
-    ContentType::Urlencoded,
-    LoginSuccess,
-    LoginRequest
+    crate::endpoints::ContentType::Urlencoded,
+    crate::authentication::LoginSuccess,
+    crate::authentication::LoginRequest
 );
 
 new_endpoint!(
-    GET_OPEN_ID_DISCOVERY_ENDPOINT,
+    get_open_id_discovery,
     Get,
     "/.well-known/openid-configuration",
     false,
-    OpenIdDiscovery
+    crate::authentication::OpenIdDiscovery
 );
 
 new_endpoint!(
-    GET_LOGIN_TOKEN_ENDPOINT,
+    get_login_token,
     Get,
     "/api/3/logintoken",
     true,

@@ -1,68 +1,61 @@
-use crate::{
-    classbook::{
-        AbsenceRecordResult, AbsenceResponse, Entries, LessonPast, LessonTag, SaveAbsenceRequest,
-        SaveRecordRequest, StudentsTimetableResponse,
-    },
-    endpoints::macros::new_endpoint,
-};
-use std::marker::PhantomData;
+use crate::endpoints::macros::new_endpoint;
 
 new_endpoint!(
-    POST_EDIT_CLASSBOOK_ENDPOINT,
+    post_edit_classbook,
     Post,
     "/api/3/classbook/{recordId}",
     true,
     (),
-    SaveRecordRequest
+    crate::classbook::SaveRecordRequest
 );
 
 new_endpoint!(
-    GET_PREVIOUS_LESSON_INFO_CLASSBOOK_ENDPOINT,
+    get_previous_lesson_info_classbook,
     Get,
     "/api/3/lesson/{lessonId}/past",
     true,
-    LessonPast
+    crate::classbook::LessonPast
 );
 
 new_endpoint!(
-    GET_LESSON_TAGS_CLASSBOOK_ENDPOINT,
+    get_lesson_tags_classbook,
     Get,
     "/api/3/classbook/lessonTags",
     true,
-    Vec<LessonTag>
+    Vec<crate::classbook::LessonTag>
 );
 
 new_endpoint!(
-    GET_CLASSBOOK_ABSENCE_ENDPOINT,
+    get_classbook_absence,
     Get,
     "/api/3/lesson/{lessonId}/absence",
     true,
-    AbsenceResponse
+    crate::classbook::AbsenceResponse
 );
 
 new_endpoint!(
-    GET_CLASSBOOK_ENDPOINT,
+    get_classbook,
     Get,
     "/api/3/classbook",
     true,
-    Entries
+    crate::classbook::Entries
 );
 
 new_endpoint!(
-    GET_CLASSBOOK_STUDENT_TIMETABLE_ENDPOINT,
+    get_classbook_student_timetable,
     Get,
     "/api/3/lesson/{lessonId}/studentsTimetable",
     true,
-    StudentsTimetableResponse
+    crate::classbook::StudentsTimetableResponse
 );
 
 new_endpoint!(
-    PUT_CLASSBOOK_ABSENCE_ENDPOINT,
+    put_classbook_absence,
     Put,
     "/api/3/lesson/{lessonId}/absence",
     true,
-    AbsenceRecordResult,
-    Vec<SaveAbsenceRequest>
+    crate::classbook::AbsenceRecordResult,
+    Vec<crate::classbook::SaveAbsenceRequest>
 );
 
 #[cfg(feature = "OpenAPI")]
