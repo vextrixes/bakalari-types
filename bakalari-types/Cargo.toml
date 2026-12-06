@@ -1,0 +1,22 @@
+[package]
+name = "bakalari-types"
+version = "0.1.0"
+edition = "2024"
+authors = ["vextrixes"]
+repository = "https://github.com/vextrixes/bakalari-types"
+license = "MIT"
+
+[dependencies]
+chrono = { version = "0.4.45", features = ["serde"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = {version="1.0.154", optional = true}
+utoipa = {version="6.0.0", optional = true}
+bakalari-types-macros = { path = "../bakalari-types-macros" }
+
+[[bin]]
+name = "generate-open-api"
+required-features = ["OpenAPI"]
+
+[features]
+OpenAPI = ["Endpoints", "dep:utoipa", "dep:serde_json"]
+Endpoints = []
