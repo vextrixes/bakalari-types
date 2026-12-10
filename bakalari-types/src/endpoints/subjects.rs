@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_subjects,
     Get,
     "/api/3/subjects",
     true,
-    crate::subjects::Subjects
+    crate::subjects::Subjects,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

@@ -1,29 +1,32 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     post_login,
     Post,
-    "/api/login",
+    crate::endpoints::Url{path: "/api/login", query_params: &[]},
     false,
-    crate::endpoints::ContentType::Urlencoded,
+    Urlencoded,
     crate::authentication::LoginSuccess,
-    crate::authentication::LoginRequest
+    crate::authentication::LoginRequest,
+    true
 );
 
 new_endpoint!(
     get_open_id_discovery,
     Get,
-    "/.well-known/openid-configuration",
+    crate::endpoints::Url{path: "/.well-known/openid-configuration", query_params: &[]},
     false,
-    crate::authentication::OpenIdDiscovery
+    crate::authentication::OpenIdDiscovery,
+    true
 );
 
 new_endpoint!(
     get_login_token,
     Get,
-    "/api/3/logintoken",
+    crate::endpoints::Url{path: "/api/3/logintoken", query_params: &[]},
     true,
-    String
+    String,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

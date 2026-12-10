@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_certificate_terms,
     Get,
     "/api/3/marks/final",
     true,
-    crate::semesters::CertificateTerms
+    crate::semesters::CertificateTerms,
+    true
 );
 
 new_endpoint!(
@@ -13,7 +14,8 @@ new_endpoint!(
     Get,
     "/api/3/marks/measures",
     true,
-    crate::semesters::PedagogicalMeasures
+    crate::semesters::PedagogicalMeasures,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

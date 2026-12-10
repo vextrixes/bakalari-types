@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_webmodules,
     Get,
     "/api/3/webmodule",
     true,
-    crate::web_modules::WebModulesResponse
+    crate::web_modules::WebModulesResponse,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

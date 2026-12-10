@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_substitutions,
     Get,
     "/api/3/substitutions",
     true,
-    crate::substitutions::Substitutions
+    crate::substitutions::Substitutions,
+    true
 );
 
 new_endpoint!(
@@ -13,7 +14,8 @@ new_endpoint!(
     Get,
     "/api/3/substitutions/cycles",
     true,
-    crate::substitutions::SubstitutionCycles
+    crate::substitutions::SubstitutionCycles,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

@@ -1,20 +1,8 @@
 use crate::endpoints::macros::new_endpoint;
 
-new_endpoint!(
-    get_api_v3_info,
-    Get,
-    "/api/3",
-    false,
-    crate::misc::ApiInfo
-);
+new_endpoint!(get_api_v3_info, Get, "/api/3", false, crate::misc::ApiInfo);
 
-new_endpoint!(
-    get_apis_info,
-    Get,
-    "/api",
-    false,
-    Vec<crate::misc::ApiInfo>
-);
+new_endpoint!(get_apis_info, Get, "/api", false, Vec<crate::misc::ApiInfo>);
 
 #[cfg(feature = "OpenAPI")]
 #[allow(unused)]

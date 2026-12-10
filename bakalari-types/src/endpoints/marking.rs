@@ -1,12 +1,14 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     post_classification_header,
     Post,
     "/api/3/marking/atoms/{atomId}/headers",
     true,
+    Json,
     crate::marking::HeaderDefinitions,
-    crate::marking::HeaderDefinitions
+    crate::marking::HeaderDefinitions,
+    true
 );
 
 new_endpoint!(
@@ -14,7 +16,8 @@ new_endpoint!(
     Get,
     "/api/3/marking/atom/{atomId}/headerOptions",
     true,
-    crate::marking::HeaderOptions
+    crate::marking::HeaderOptions,
+    true
 );
 
 new_endpoint!(
@@ -22,7 +25,8 @@ new_endpoint!(
     Get,
     "/api/3/marking/atoms/{atomId}/headers",
     true,
-    crate::marking::HeaderDefinitions
+    crate::marking::HeaderDefinitions,
+    true
 );
 
 new_endpoint!(
@@ -30,7 +34,8 @@ new_endpoint!(
     Get,
     "/api/3/marking/marks/{atomId}",
     true,
-    crate::marking::AtomMarks
+    crate::marking::AtomMarks,
+    true
 );
 
 new_endpoint!(
@@ -38,8 +43,10 @@ new_endpoint!(
     Post,
     "/api/3/marking/marks/{atomId}",
     true,
+    Json,
     crate::marking::AtomMarks,
-    crate::marking::SaveMarkRequest
+    crate::marking::SaveMarkRequest,
+    true
 );
 
 new_endpoint!(
@@ -47,7 +54,8 @@ new_endpoint!(
     Get,
     "/api/3/marking/atoms",
     true,
-    Vec<crate::marking::Atom>
+    Vec<crate::marking::Atom>,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

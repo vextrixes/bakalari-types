@@ -1,10 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
+
 new_endpoint!(
     get_user_info,
     Get,
     "/api/3/user",
     true,
-    crate::user::UserInfo
+    crate::user::UserInfo,
+    true
 );
 
 new_endpoint!(
@@ -12,7 +14,8 @@ new_endpoint!(
     Get,
     "/api/3/user/student-at-school",
     true,
-    bool
+    bool,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

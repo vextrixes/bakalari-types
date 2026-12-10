@@ -18,13 +18,7 @@ new_endpoint!(
     i64
 );
 
-new_endpoint!(
-    get_marks,
-    Get,
-    "/api/3/marks",
-    true,
-    crate::marks::Marks
-);
+new_endpoint!(get_marks, Get, "/api/3/marks", true, crate::marks::Marks);
 
 #[cfg(feature = "OpenAPI")]
 #[allow(unused)]

@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_permament_timetable,
     Get,
     "/api/3/timetable/permanent",
     true,
-    crate::timetable::Timetable
+    crate::timetable::Timetable,
+    true
 );
 
 new_endpoint!(
@@ -13,7 +14,8 @@ new_endpoint!(
     Get,
     "/api/3/timetable/permanent/class/{classId}",
     true,
-    crate::timetable::Timetable
+    crate::timetable::Timetable,
+    true
 );
 
 new_endpoint!(
@@ -21,7 +23,8 @@ new_endpoint!(
     Get,
     "/api/3/timetable/actual",
     true,
-    crate::timetable::Timetable
+    crate::timetable::Timetable,
+    true
 );
 
 new_endpoint!(
@@ -29,7 +32,8 @@ new_endpoint!(
     Get,
     "/api/3/timetable/actual/class/{classId}",
     true,
-    crate::timetable::Timetable
+    crate::timetable::Timetable,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_class_fund_payment_info,
     Get,
     "/api/3/payments/classfund/paymentsinfo",
     true,
-    crate::payments::classfund::PaymentInfo
+    crate::payments::classfund::PaymentInfo,
+    true
 );
 
 new_endpoint!(
@@ -13,7 +14,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments",
     true,
-    Vec<crate::payments::regularpayments::Payment>
+    Vec<crate::payments::regularpayments::Payment>,
+    true
 );
 
 new_endpoint!(
@@ -21,7 +23,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments/summary",
     true,
-    crate::payments::regularpayments::PaymentsSummary
+    crate::payments::regularpayments::PaymentsSummary,
+    true
 );
 
 new_endpoint!(
@@ -29,7 +32,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/classfund",
     true,
-    Vec<crate::payments::classfund::Monthly>
+    Vec<crate::payments::classfund::Monthly>,
+    true
 );
 
 new_endpoint!(
@@ -37,7 +41,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/classfund/summary",
     true,
-    crate::payments::classfund::Summary
+    crate::payments::classfund::Summary,
+    true
 );
 
 new_endpoint!(
@@ -45,7 +50,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments/detail/{paymentId}",
     true,
-    crate::payments::regularpayments::PaymentDetail
+    crate::payments::regularpayments::PaymentDetail,
+    true
 );
 
 new_endpoint!(
@@ -53,7 +59,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/classfund/teacher/document/detail/{documentId}",
     true,
-    crate::payments::classfund::TeacherDocumentDetail
+    crate::payments::classfund::TeacherDocumentDetail,
+    true
 );
 
 new_endpoint!(
@@ -61,7 +68,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions",
     true,
-    Vec<crate::payments::regularpayments::Prescription>
+    Vec<crate::payments::regularpayments::Prescription>,
+    true
 );
 
 new_endpoint!(
@@ -69,7 +77,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/classfund/teacher/students/{classId}",
     true,
-    Vec<crate::payments::classfund::TeacherStudentsItem>
+    Vec<crate::payments::classfund::TeacherStudentsItem>,
+    true
 );
 
 new_endpoint!(
@@ -77,7 +86,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/classfund/teacher/documents/{classId}",
     true,
-    Vec<crate::payments::classfund::TeacherDocumentsMonthly>
+    Vec<crate::payments::classfund::TeacherDocumentsMonthly>,
+    true
 );
 
 new_endpoint!(
@@ -85,7 +95,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/classfund/teacher/summary",
     true,
-    crate::payments::classfund::TeacherSummary
+    crate::payments::classfund::TeacherSummary,
+    true
 );
 
 new_endpoint!(
@@ -93,7 +104,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}",
     true,
-    crate::payments::regularpayments::PrescriptionDetail
+    crate::payments::regularpayments::PrescriptionDetail,
+    true
 );
 
 new_endpoint!(
@@ -101,7 +113,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}/students/{studentId}",
     true,
-    crate::payments::regularpayments::PrescriptionStudentDetail
+    crate::payments::regularpayments::PrescriptionStudentDetail,
+    true
 );
 
 new_endpoint!(
@@ -109,7 +122,8 @@ new_endpoint!(
     Get,
     "/api/3/payments/regularpayments/teacher/prescriptions/{prescriptionId}/students",
     true,
-    Vec<crate::payments::regularpayments::PrescriptionStudent>
+    Vec<crate::payments::regularpayments::PrescriptionStudent>,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]

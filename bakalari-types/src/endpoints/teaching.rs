@@ -1,11 +1,12 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_teaching,
     Get,
     "/api/3/subjects/themes/{subjectId}",
     true,
-    crate::teaching::Teaching
+    crate::teaching::Teaching,
+    true
 );
 
 #[cfg(feature = "OpenAPI")]
