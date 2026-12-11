@@ -3,7 +3,10 @@ use bakalari_types_macros::new_endpoint;
 new_endpoint!(
     post_login,
     Post,
-    crate::endpoints::Url{path: "/api/login", query_params: &[]},
+    crate::endpoints::Url {
+        path: "/api/login",
+        query_params: &[]
+    },
     false,
     Urlencoded,
     crate::authentication::LoginSuccess,
@@ -14,7 +17,10 @@ new_endpoint!(
 new_endpoint!(
     get_open_id_discovery,
     Get,
-    crate::endpoints::Url{path: "/.well-known/openid-configuration", query_params: &[]},
+    crate::endpoints::Url {
+        path: "/.well-known/openid-configuration",
+        query_params: &[]
+    },
     false,
     crate::authentication::OpenIdDiscovery,
     true
@@ -23,7 +29,10 @@ new_endpoint!(
 new_endpoint!(
     get_login_token,
     Get,
-    crate::endpoints::Url{path: "/api/3/logintoken", query_params: &[]},
+    crate::endpoints::Url {
+        path: "/api/3/logintoken",
+        query_params: &[]
+    },
     true,
     String,
     true

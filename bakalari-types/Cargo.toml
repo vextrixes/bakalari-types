@@ -12,6 +12,7 @@ serde = { version = "1.0.229", features = ["derive"] }
 serde_json = {version="1.0.154", optional = true}
 utoipa = {version="6.0.0", optional = true}
 bakalari-types-macros = { path = "../bakalari-types-macros", optional=true }
+inventory = "0.3.25"
 
 [[bin]]
 name = "generate-open-api"

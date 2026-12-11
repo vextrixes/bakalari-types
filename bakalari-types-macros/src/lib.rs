@@ -2,7 +2,9 @@ use proc_macro::TokenStream;
 //use proc_macro2::Span;
 use quote::{ToTokens, quote};
 use syn::{
-    ExprStruct, Ident, LitBool, Type, parse::{Parse, ParseStream}, parse_macro_input,
+    ExprStruct, Ident, LitBool, Type,
+    parse::{Parse, ParseStream},
+    parse_macro_input,
 };
 
 #[proc_macro]
@@ -44,68 +46,27 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
         },
     };
 
-    //let const_name = Ident::new(
-    //     format!(
-    //         "{}_{}_ENDPOINT",
-    //         method.to_string().to_uppercase(),
-    //         name.to_string().to_uppercase()
-    //     )
-    //     .as_str(),
-    //     Span::call_site(),
-    // );
+    let name_str = name.to_string();
 
-    let open_api = match open_api.value() {
-        true => {
-            let open_api_auth = if auth.value() {
-                quote! { security(("bearerAuth" = [])), }
-            } else {
-                quote! {}
-            };
+    let open_api_method = method.to_open_api_tokens();
 
-            let http_content_type = match content_type {
-                ContentType::Urlencoded => "application/x-www-form-urlencoded",
-                ContentType::Json => "application/json",
-            };
-            quote! {
-                #[utoipa::path(
-                    post,
-                    path = #url,
-                    // tag = "TAG",
-                    #open_api_auth
-                    params(
-                        // (
-                        //     "atomId" = String,
-                        //     description = "Atom Id",
-                        //     Path
-                        // ) //TODO + url parsing
-                    ),
-                    request_body(
-                        content = #request,
-                        content_type = #http_content_type
-                    ),
-                    responses(
-                        (
-                            status = 200,
-                            description = "success",
-                            body = #response
-                        )
-                    )
-                )
-                ]
-                fn #name() {}
-
-                #[derive(utoipa::OpenApi)]
-                #[openapi(paths(
-                    #name
-                ))]
-                pub(crate) struct OpenAPI{
-                }
+    let open_api_registration = match open_api.value() {
+        true => quote! {inventory::submit!
+        {
+            crate::endpoints::OpenAPIRegistration {
+                response: crate::endpoints::collect_schema::<#response>,
+                request: crate::endpoints::collect_schema::<#request>,
+                content_type: #content_type,
+                methods: &[#open_api_method],
+                auth: #auth,
+                url: #url,
+                name:  #name_str
             }
         }
-        false => {
-            quote! {}
-        }
+        },
+        false => quote! {},
     };
+
     quote! {
         pub mod #name{
             pub const ENDPOINT: crate::endpoints::TEndpoint<#response, #request> =
@@ -113,7 +74,7 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
             pub type Response = #response;
             pub type Request = #request;
 
-            #open_api
+            #open_api_registration
         }
     }
     .into()
@@ -210,7 +171,7 @@ impl From<String> for ContentType {
 impl ToTokens for ContentType {
     fn to_tokens(&self, tokens: &mut proc_macro2::TokenStream) {
         match self {
-            ContentType::Urlencoded => tokens.extend(quote! {crate::endpoints::ContentType::Json}),
+            ContentType::Urlencoded => tokens.extend(quote! {crate::endpoints::ContentType::Urlencoded}),
             ContentType::Json => tokens.extend(quote! {crate::endpoints::ContentType::Json}),
         }
     }
@@ -220,6 +181,16 @@ enum Method {
     Get,
     Post,
     Put,
+}
+
+impl Method {
+    pub fn to_open_api_tokens(&self) -> proc_macro2::TokenStream {
+        match self {
+            Method::Get => quote! {utoipa::openapi::path::HttpMethod::Get},
+            Method::Post => quote! {utoipa::openapi::path::HttpMethod::Post},
+            Method::Put => quote! {utoipa::openapi::path::HttpMethod::Put},
+        }
+    }
 }
 
 impl From<String> for Method {
