@@ -217,7 +217,7 @@ fn from_option_bool_to_option_deprecated(
     info(
         title = "Bakaláři API",
         version = "3.52.1",
-        description = "Links: [Source repository](https://github.com/vextrixes/bakalari-types)"
+        description = "Work in progress  \nLinks: [Source repository](https://github.com/vextrixes/bakalari-types)"
     ),
     external_docs(
         url = "https://github.com/bakalari-api/bakalari-api-v3",
