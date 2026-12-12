@@ -116,49 +116,44 @@ impl Parse for Endpoint {
         input.parse::<syn::Token![,]>()?;
         let auth = input.parse()?;
 
-        let content_type;
-        match method {
-            Method::Get => {
-                content_type = ContentType::Json;
-            }
+        let content_type = match method {
+            Method::Get => ContentType::Json,
+
             Method::Post => {
                 input.parse::<syn::Token![,]>()?;
-                content_type = input.parse::<Ident>()?.to_string().into();
+                input.parse::<Ident>()?.to_string().into()
             }
             Method::Put => {
                 input.parse::<syn::Token![,]>()?;
-                content_type = input.parse::<Ident>()?.to_string().into();
+                input.parse::<Ident>()?.to_string().into()
             }
-        }
+        };
 
         input.parse::<syn::Token![,]>()?;
         let response = input.parse()?;
 
-        let request: Type;
-        match method {
-            Method::Get => {
-                request = syn::parse_str("()")?;
-            }
+        let request: Type = match method {
+            Method::Get => syn::parse_str("()")?,
+
             Method::Post => {
                 input.parse::<syn::Token![,]>()?;
-                request = input.parse()?;
+                input.parse()?
             }
             Method::Put => {
                 input.parse::<syn::Token![,]>()?;
-                request = input.parse()?;
+                input.parse()?
             }
-        }
+        };
 
         input.parse::<syn::Token![,]>()?;
         let open_api: LitBool = input.parse()?;
 
-        let open_api_config: Expr;
-        if open_api.value() {
+        let open_api_config: Expr = if open_api.value() {
             input.parse::<syn::Token![,]>()?;
-            open_api_config = input.parse()?;
+            input.parse()?
         } else {
-            open_api_config = url.clone(); //TODO fix this placeholder
-        }
+            url.clone() //TODO fix this placeholder
+        };
 
         Ok(Self {
             name,

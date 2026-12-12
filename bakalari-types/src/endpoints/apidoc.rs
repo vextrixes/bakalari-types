@@ -1,6 +1,10 @@
 use utoipa::{
-    Modify, OpenApi, openapi::{
-        Components, Content, ObjectBuilder, ResponseBuilder, SecurityRequirement, Type, path::{OperationBuilder, ParameterBuilder}, request_body::RequestBodyBuilder, security::{HttpAuthScheme, HttpBuilder, SecurityScheme},
+    Modify, OpenApi,
+    openapi::{
+        Components, Content, ObjectBuilder, ResponseBuilder, SecurityRequirement, Type,
+        path::{OperationBuilder, ParameterBuilder},
+        request_body::RequestBodyBuilder,
+        security::{HttpAuthScheme, HttpBuilder, SecurityScheme},
     },
 };
 
