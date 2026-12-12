@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
-#[serde(rename = "PascalCase")]
+#[serde(rename_all = "PascalCase")]
 pub struct Mark {
     pub id: String,
     #[cfg_attr(feature = "OpenAPI", schema(value_type = String, format = DateTime))]

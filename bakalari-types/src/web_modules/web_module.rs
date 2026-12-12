@@ -8,5 +8,5 @@ pub struct WebModule {
     pub icon_id: Icon,
     pub url: Option<String>,
     pub name: String,
-    pub sub_menu: Vec<SubMenu>,
+    pub sub_menu: Option<Vec<SubMenu>>,
 }

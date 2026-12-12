@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
-#[serde(rename = "PascalCase")]
+#[serde(rename_all = "PascalCase")]
 pub enum MarkCalculationType {
     #[default]
     CalculateMarks,
