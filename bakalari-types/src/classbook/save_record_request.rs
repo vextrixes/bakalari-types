@@ -5,14 +5,14 @@ use serde::{Deserialize, Serialize};
 #[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct SaveRecordRequest {
-    id: String,
-    lesson_id: String,
-    class_book_level: Level,
-    label: Option<String>,
-    notice: Option<String>,
-    private_notice: Option<String>,
-    tags: Vec<LessonTag>,
-    theme: Option<String>,
-    week_theme: Option<String>,
-    groups: Vec<GroupInfo>,
+    pub id: String,
+    pub lesson_id: String,
+    pub class_book_level: Level,
+    pub label: Option<String>,
+    pub notice: Option<String>,
+    pub private_notice: Option<String>,
+    pub tags: Vec<LessonTag>,
+    pub theme: Option<String>,
+    pub week_theme: Option<String>,
+    pub groups: Vec<GroupInfo>,
 }
