@@ -1,140 +1,83 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_can_student_excuse_absence,
     Get,
-    "/api/3/absence/canexcuse/{studentId}",
+    crate::endpoints::Url {
+        path: "/api/3/absence/canexcuse/{studentId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("studentId")]
+    },
     true,
-    bool
+    bool,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Absence")]
+    }
 );
 
 new_endpoint!(
     get_student_absence,
     Get,
-    "/api/3/absence/student",
+    crate::endpoints::Url::from_str("/api/3/absence/student"),
     true,
-    crate::absence::AbsenceOverviewResponse
+    crate::absence::AbsenceOverviewResponse,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Absence")]
+    }
 );
 
 new_endpoint!(
     get_student_timetable_with_absences,
     Get,
-    "/api/3/timetable/student/{studentId}",
+    crate::endpoints::Url {
+        path: "/api/3/timetable/student/{studentId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("studentId")]
+    },
     true,
-    crate::absence::StudentTimetableAbsenceResponse
+    crate::absence::StudentTimetableAbsenceResponse,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Absence")]
+    }
 );
 
 new_endpoint!(
     put_excuse_komens_absence,
     Put,
-    "/api/3/timetable/student/{studentId}",
+    crate::endpoints::Url {
+        path: "/api/3/timetable/student/{studentId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("studentId")]
+    },
     true,
+    Json,
     crate::absence::ExcuseAbsenceResponse,
-    () //TODO unknown behaviour (and request type) // probably absenceRecord or AbsenceRecordWithSubject
+    (), //TODO unknown behaviour (and request type) // probably absenceRecord or AbsenceRecordWithSubject
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: Some("TODO"),
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Absence")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::absence::{
-        AbsenceOverviewResponse, ExcuseAbsenceResponse, StudentTimetableAbsenceResponse,
-    };
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "/canexcuse/{studentId}",
-        tag = "absence",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = bool
-            )
-        ),
-        params(
-            (
-                "studentId" = String,
-                description = "Student Id"
-            )
-        )
-    )
-    ]
-    fn get_can_student_excuse_absence_path() {}
-
-    #[utoipa::path(
-        get,
-        path = "/student",
-        tag = "absence",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = AbsenceOverviewResponse
-            )
-        )
-    )
-    ]
-    fn get_student_absence_path() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(get_student_absence_path, get_can_student_excuse_absence_path))]
-    pub struct AbsenceApi; //api/3/absence
-
-    #[utoipa::path(
-        get,
-        path = "/student/{studentId}",
-        tag = "absence",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = StudentTimetableAbsenceResponse
-            )
-        ),
-        params(
-            (
-                "studentId" = String,
-                description = "Student Id"
-            )
-        )
-    )
-    ]
-    fn get_student_timetable_with_absences_path() {}
-
-    #[utoipa::path(
-        put,
-        path = "/student/{studentId}",
-        tag = "absence",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = ExcuseAbsenceResponse
-            )
-        ),
-        params(
-            (
-                "studentId" = String,
-                description = "Student Id"
-            )
-        )
-    )
-    ]
-    fn put_excuse_komens_absence_path() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(
-        get_student_timetable_with_absences_path,
-        put_excuse_komens_absence_path
-    ))]
-    pub struct AbsenceTimetableApi; //api/3/timetable
-}

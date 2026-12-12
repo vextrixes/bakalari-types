@@ -3,35 +3,16 @@ use bakalari_types_macros::new_endpoint;
 new_endpoint!(
     get_webmodules,
     Get,
-    "/api/3/webmodule",
+    crate::endpoints::Url::from_str("/api/3/webmodule"),
     true,
     crate::web_modules::WebModulesResponse,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Web modules")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::web_modules::WebModulesResponse;
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "/webmodule",
-        tag = "web_modules",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = WebModulesResponse
-            )
-        )
-    )
-    ]
-    fn get_web_modules() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(get_web_modules))]
-    pub struct WebModulesApi;
-}

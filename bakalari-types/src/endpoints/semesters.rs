@@ -3,60 +3,33 @@ use bakalari_types_macros::new_endpoint;
 new_endpoint!(
     get_certificate_terms,
     Get,
-    "/api/3/marks/final",
+    crate::endpoints::Url::from_str("/api/3/marks/final"),
     true,
     crate::semesters::CertificateTerms,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Semester")]
+    }
 );
 
 new_endpoint!(
     get_pedagogical_measures,
     Get,
-    "/api/3/marks/measures",
+    crate::endpoints::Url::from_str("/api/3/marks/measures"),
     true,
     crate::semesters::PedagogicalMeasures,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Semester")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::semesters::{CertificateTerms, PedagogicalMeasures};
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "/final",
-        tag = "semesters",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = CertificateTerms
-            )
-        )
-    )
-    ]
-    fn get_certificate_terms() {}
-
-    #[utoipa::path(
-        get,
-        path = "/measures",
-        tag = "semesters",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = PedagogicalMeasures
-            )
-        )
-    )
-    ]
-    fn get_pedagogical_measures() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(get_certificate_terms, get_pedagogical_measures))]
-    pub struct SemestersApi;
-}

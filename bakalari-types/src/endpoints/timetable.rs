@@ -3,127 +3,75 @@ use bakalari_types_macros::new_endpoint;
 new_endpoint!(
     get_permament_timetable,
     Get,
-    "/api/3/timetable/permanent",
+    crate::endpoints::Url::from_str("/api/3/timetable/permanent"),
     true,
     crate::timetable::Timetable,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
+    }
 );
 
 new_endpoint!(
     get_permament_timetable_class,
     Get,
-    "/api/3/timetable/permanent/class/{classId}",
+    crate::endpoints::Url {
+        path: "/api/3/timetable/permanent/class/{classId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("classId")]
+    },
     true,
     crate::timetable::Timetable,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
+    }
 );
 
 new_endpoint!(
     get_week_timetable,
     Get,
-    "/api/3/timetable/actual",
+    crate::endpoints::Url::from_str("/api/3/timetable/actual"),
     true,
     crate::timetable::Timetable,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
+    }
 );
 
 new_endpoint!(
     get_week_timetable_class,
     Get,
-    "/api/3/timetable/actual/class/{classId}",
+    crate::endpoints::Url {
+        path: "/api/3/timetable/actual/class/{classId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("classId")]
+    },
     true,
     crate::timetable::Timetable,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::timetable::Timetable;
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "/permanent",
-        tag = "timetable",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Timetable
-            )
-        )
-    )
-    ]
-    fn get_permanent_timetable() {}
-
-    #[utoipa::path(
-        get,
-        path = "/permanent/class/{classId}",
-        tag = "timetable",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "classId" = String,
-                description = "Class Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Timetable
-            )
-        )
-    )
-    ]
-    fn get_permanent_timetable_class() {}
-
-    #[utoipa::path(
-        get,
-        path = "/actual",
-        tag = "timetable",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Timetable
-            )
-        )
-    )
-    ]
-    fn get_week_timetable() {}
-
-    #[utoipa::path(
-        get,
-        path = "/actual/class/{classId}",
-        tag = "timetable",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "classId" = String,
-                description = "Class Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Timetable
-            )
-        )
-    )
-    ]
-    fn get_week_timetable_class() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(
-        get_permanent_timetable,
-        get_permanent_timetable_class,
-        get_week_timetable,
-        get_week_timetable_class
-    ))]
-    pub struct TimetableApi;
-}

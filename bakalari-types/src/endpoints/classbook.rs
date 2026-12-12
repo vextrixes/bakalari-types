@@ -1,231 +1,144 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     post_edit_classbook,
     Post,
-    "/api/3/classbook/{recordId}",
+    crate::endpoints::Url {
+        path: "/api/3/classbook/{recordId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("recordId")]
+    },
     true,
+    Json,
     (),
-    crate::classbook::SaveRecordRequest
+    crate::classbook::SaveRecordRequest,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
 
 new_endpoint!(
     get_previous_lesson_info_classbook,
     Get,
-    "/api/3/lesson/{lessonId}/past",
+    crate::endpoints::Url {
+        path: "/api/3/lesson/{lessonId}/past",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("lessonId")]
+    },
     true,
-    crate::classbook::LessonPast
+    crate::classbook::LessonPast,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
 
 new_endpoint!(
     get_lesson_tags_classbook,
     Get,
-    "/api/3/classbook/lessonTags",
+    crate::endpoints::Url::from_str("/api/3/classbook/lessonTags"),
     true,
-    Vec<crate::classbook::LessonTag>
+    Vec<crate::classbook::LessonTag>,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
 
 new_endpoint!(
     get_classbook_absence,
     Get,
-    "/api/3/lesson/{lessonId}/absence",
+    crate::endpoints::Url {
+        path: "/api/3/lesson/{lessonId}/absence",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("lessonId")]
+    },
     true,
-    crate::classbook::AbsenceResponse
+    crate::classbook::AbsenceResponse,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
 
 new_endpoint!(
     get_classbook,
     Get,
-    "/api/3/classbook",
+    crate::endpoints::Url::from_str("/api/3/classbook"),
     true,
-    crate::classbook::Entries
+    crate::classbook::Entries,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
 
 new_endpoint!(
     get_classbook_student_timetable,
     Get,
-    "/api/3/lesson/{lessonId}/studentsTimetable",
+    crate::endpoints::Url {
+        path: "/api/3/lesson/{lessonId}/studentsTimetable",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("lessonId")]
+    },
     true,
-    crate::classbook::StudentsTimetableResponse
+    crate::classbook::StudentsTimetableResponse,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
 
 new_endpoint!(
     put_classbook_absence,
     Put,
-    "/api/3/lesson/{lessonId}/absence",
+    crate::endpoints::Url {
+        path: "/api/3/lesson/{lessonId}/absence",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("lessonId")]
+    },
     true,
+    Json,
     crate::classbook::AbsenceRecordResult,
-    Vec<crate::classbook::SaveAbsenceRequest>
+    Vec<crate::classbook::SaveAbsenceRequest>,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Classbook")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::classbook::{
-        AbsenceRecordResult, AbsenceResponse, Entries, LessonPast, LessonTag, SaveAbsenceRequest,
-        SaveRecordRequest, StudentsTimetableResponse,
-    };
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        post,
-        path = "/classbook/{recordId}",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        request_body(
-            content = SaveRecordRequest,
-            content_type = "application/json"
-        ),
-        params(
-            (
-                "recordId" = String,
-                description = "record Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = ()
-            )
-        )
-    )
-    ]
-    fn post_edit_classbook() {}
-
-    #[utoipa::path(
-        get,
-        path = "/lesson/{lessonId}/past",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "lessonId" = String,
-                description = "Lesson Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = LessonPast
-            )
-        )
-    )
-    ]
-    fn get_previous_lesson_info() {}
-
-    #[utoipa::path(
-        get,
-        path = "/classbook/lessonTags",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Vec<LessonTag>
-            )
-        )
-    )
-    ]
-    fn get_lesson_tags() {}
-
-    #[utoipa::path(
-        get,
-        path = "/lesson/{lessonId}/absence",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "lessonId" = String,
-                description = "Lesson Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = AbsenceResponse
-            )
-        )
-    )
-    ]
-    fn get_classbook_absence() {}
-
-    #[utoipa::path(
-        get,
-        path = "/classbook",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Entries
-            )
-        )
-    )
-    ]
-    fn get_classbook() {}
-
-    #[utoipa::path(
-        get,
-        path = "/lesson/{lessonId}/studentsTimetable",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "lessonId" = String,
-                description = "Lesson Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = StudentsTimetableResponse
-            )
-        )
-    )
-    ]
-    fn get_classbook_student_timetable() {}
-
-    #[utoipa::path(
-        put,
-        path = "/lesson/{lessonId}/absence",
-        tag = "classbook",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "lessonId" = String,
-                description = "Lesson Id"
-            )
-        ),
-        request_body(
-            content = Vec<SaveAbsenceRequest>,
-            content_type = "application/json"
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = AbsenceRecordResult
-            )
-        )
-    )
-    ]
-    fn put_classbook_absence() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(
-        post_edit_classbook,
-        get_previous_lesson_info,
-        get_lesson_tags,
-        get_classbook_absence,
-        get_classbook,
-        get_classbook_student_timetable,
-        put_classbook_absence
-    ))]
-    pub struct ClassbookApi;
-}

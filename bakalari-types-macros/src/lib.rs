@@ -54,26 +54,27 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
             let open_api_method = method.to_open_api_tokens();
 
             let mut use_request_body = true;
-            
-            if method == Method::Get{
+
+            if method == Method::Get {
                 use_request_body = false;
             }
 
             quote! {inventory::submit!
-            {
-                crate::endpoints::OpenAPIRegistration {
-                    response: crate::endpoints::collect_schema::<#response>,
-                    request: crate::endpoints::collect_schema::<#request>,
-                    config: #open_api_config,
-                    content_type: #content_type,
-                    methods: &[#open_api_method],
-                    auth: #auth,
-                    url: #url,
-                    name:  #name_str,
-                    use_request_body: #use_request_body
+                {
+                    crate::endpoints::OpenAPIRegistration {
+                        response: crate::endpoints::collect_schema::<#response>,
+                        request: crate::endpoints::collect_schema::<#request>,
+                        config: #open_api_config,
+                        content_type: #content_type,
+                        methods: &[#open_api_method],
+                        auth: #auth,
+                        url: #url,
+                        name:  #name_str,
+                        use_request_body: #use_request_body
+                    }
                 }
             }
-        }},
+        }
         false => quote! {},
     };
 

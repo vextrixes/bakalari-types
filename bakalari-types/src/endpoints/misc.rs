@@ -1,46 +1,35 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
-new_endpoint!(get_api_v3_info, Get, "/api/3", false, crate::misc::ApiInfo);
+new_endpoint!(
+    get_api_v3_info,
+    Get,
+    crate::endpoints::Url::from_str("/api/3"),
+    false,
+    crate::misc::ApiInfo,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "Returns the API v3 version",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("API info")]
+    }
+);
 
-new_endpoint!(get_apis_info, Get, "/api", false, Vec<crate::misc::ApiInfo>);
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::misc::ApiInfo;
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "api/3",
-        tag = "misc",
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = ApiInfo
-            )
-        )
-    )
-    ]
-    fn get_api_v3_info() {}
-
-    #[utoipa::path(
-        get,
-        path = "api",
-        tag = "misc",
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Vec<ApiInfo>
-            )
-        )
-    )
-    ]
-    fn get_apis_info() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(get_api_v3_info, get_apis_info))]
-    pub struct MiscApi;
-}
+new_endpoint!(
+    get_apis_info,
+    Get,
+    crate::endpoints::Url::from_str("/api"),
+    false,
+    Vec<crate::misc::ApiInfo>,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "Lists all supported API versions by the server",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("API info")]
+    }
+);

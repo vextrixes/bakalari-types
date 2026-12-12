@@ -1,60 +1,35 @@
-use crate::endpoints::macros::new_endpoint;
+use bakalari_types_macros::new_endpoint;
 
 new_endpoint!(
     get_events,
     Get,
-    "/api/3/events",
+    crate::endpoints::Url::from_str("/api/3/events"),
     true,
-    crate::events::Events
+    crate::events::Events,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Events")]
+    }
 );
 
 new_endpoint!(
     get_my_events,
     Get,
-    "/api/3/events/my",
+    crate::endpoints::Url::from_str("/api/3/events/my"),
     true,
-    crate::events::Events
+    crate::events::Events,
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Events")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::events::Events;
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "",
-        tag = "events",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Events
-            )
-        )
-    )
-    ]
-    fn get_events() {}
-
-    #[utoipa::path(
-        get,
-        path = "/my",
-        tag = "events",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Events
-            )
-        )
-    )
-    ]
-    fn get_my_events() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(get_events, get_my_events))]
-    pub struct EventsApi;
-}

@@ -3,41 +3,20 @@ use bakalari_types_macros::new_endpoint;
 new_endpoint!(
     get_teaching,
     Get,
-    "/api/3/subjects/themes/{subjectId}",
+    crate::endpoints::Url {
+        path: "/api/3/subjects/themes/{subjectId}",
+        query_params: &[],
+        url_params: &[crate::endpoints::Param::String("subjectId")]
+    },
     true,
     crate::teaching::Teaching,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: None,
+        response_description: "TODO",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Teaching")]
+    }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::teaching::Teaching;
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        get,
-        path = "/themes/{subjectId}",
-        tag = "teaching",
-        security(("bearerAuth" = [])),
-        params(
-            (
-                "subjectId" = String,
-                description = "Subject Id"
-            )
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                body = Teaching
-            )
-        )
-    )
-    ]
-    fn get_teaching() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(get_teaching))]
-    pub struct TeachingApi;
-}

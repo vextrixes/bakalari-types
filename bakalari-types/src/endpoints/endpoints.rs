@@ -6,7 +6,6 @@ use utoipa::{
 };
 
 pub enum Endpoint<Response, Request> {
-    //TODO: better url handling. (defining api version/is base url used/query/url params)
     Get {
         url: Url,
         auth: bool,
@@ -43,6 +42,27 @@ impl ContentType {
 pub struct Url {
     pub path: &'static str,
     pub query_params: &'static [Param],
+    pub url_params: &'static [Param],
+}
+
+impl Url {
+    pub const fn from_str(value: &'static str) -> Self {
+        Self {
+            path: value,
+            query_params: &[],
+            url_params: &[],
+        }
+    }
+}
+
+impl From<&'static str> for Url {
+    fn from(value: &'static str) -> Self {
+        Self {
+            path: value,
+            query_params: &[],
+            url_params: &[],
+        }
+    }
 }
 
 impl From<Url> for String {
@@ -53,8 +73,8 @@ impl From<Url> for String {
 
 pub enum Param {
     String(&'static str),
-    DateTime(&'static str),
     I64(&'static str),
+    Bool(&'static str),
 }
 
 pub(crate) struct OpenAPIEndpointConfig {
@@ -69,7 +89,8 @@ pub(crate) struct OpenAPIEndpointConfig {
 
 #[derive(PartialEq)]
 pub(crate) enum OpenAPIExtra {
-    SkipDefaultResponse
+    SkipDefaultResponse,
+    Tag(&'static str),
 }
 
 pub(crate) struct OpenAPIExtraResponse {
@@ -90,7 +111,7 @@ pub(crate) struct OpenAPIRegistration {
     pub auth: bool,
     pub url: Url,
     pub name: &'static str,
-    pub use_request_body: bool
+    pub use_request_body: bool,
 }
 
 inventory::collect!(OpenAPIRegistration);

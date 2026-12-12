@@ -3,10 +3,7 @@ use bakalari_types_macros::new_endpoint;
 new_endpoint!(
     post_login,
     Post,
-    crate::endpoints::Url {
-        path: "/api/login",
-        query_params: &[]
-    },
+    crate::endpoints::Url::from_str("/api/login"),
     false,
     Urlencoded,
     crate::authentication::LoginSuccess,
@@ -14,114 +11,44 @@ new_endpoint!(
     true,
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
-        request_body_description: Some("goon"),
-        response_description: "goon",
+        request_body_description: Some("User login details"),
+        response_description: "Returns an API token",
         deprecated: None,
         extra_responses: &[],
-        extras: &[]
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Auth")]
     }
 );
 
 new_endpoint!(
     get_open_id_discovery,
     Get,
-    crate::endpoints::Url {
-        path: "/.well-known/openid-configuration",
-        query_params: &[]
-    },
+    crate::endpoints::Url::from_str("/.well-known/openid-configuration"),
     false,
     crate::authentication::OpenIdDiscovery,
     true,
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
-        request_body_description: Some("goon"),
-        response_description: "goon",
+        request_body_description: None,
+        response_description: "Open id configuration",
         deprecated: None,
         extra_responses: &[],
-        extras: &[]
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("open ID")]
     }
 );
 
 new_endpoint!(
     get_login_token,
     Get,
-    crate::endpoints::Url {
-        path: "/api/3/logintoken",
-        query_params: &[]
-    },
+    crate::endpoints::Url::from_str("/api/3/logintoken"),
     true,
     String,
     true,
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
-        request_body_description: Some("goon"),
-        response_description: "goon",
+        request_body_description: None,
+        response_description: "Returns a token to be used with a web module",
         deprecated: None,
         extra_responses: &[],
-        extras: &[]
+        extras: &[crate::endpoints::OpenAPIExtra::Tag("Auth")]
     }
 );
-
-#[cfg(feature = "OpenAPI")]
-#[allow(unused)]
-pub mod openapi {
-    use crate::authentication::{LoginRequest, LoginSuccess, OpenIdDiscovery};
-    use utoipa::OpenApi;
-
-    #[utoipa::path(
-        post,
-        path = "api/login",
-        tag = "auth",
-        request_body(
-            content = LoginRequest,
-            content_type = "application/x-www-form-urlencoded"
-        ),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = LoginSuccess
-            )
-        )
-    )
-    ]
-    fn post_login_path() {}
-
-    #[utoipa::path(
-        get,
-        path = ".well-known/openid-configuration",
-        tag = "auth",
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = OpenIdDiscovery
-            )
-        )
-    )
-    ]
-    fn get_open_id_discovery_path() {}
-
-    #[utoipa::path(
-        get,
-        path = "api/3/logintoken",
-        tag = "auth",
-        security(("bearerAuth" = [])),
-        responses(
-            (
-                status = 200,
-                description = "success",
-                content_type = "application/json",
-                body = String
-            )
-        )
-    )
-    ]
-    fn get_login_token_path() {}
-
-    #[derive(OpenApi)]
-    #[openapi(paths(post_login_path, get_open_id_discovery_path, get_login_token_path))]
-    pub struct AuthApi;
-}

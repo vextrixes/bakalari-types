@@ -20,8 +20,8 @@
 use utoipa::{
     Modify, OpenApi,
     openapi::{
-        Components, Content, ResponseBuilder, SecurityRequirement,
-        path::OperationBuilder,
+        Components, Content, ObjectBuilder, ResponseBuilder, SecurityRequirement, Type,
+        path::{OperationBuilder, ParameterBuilder},
         request_body::RequestBodyBuilder,
         security::{HttpAuthScheme, HttpBuilder, SecurityScheme},
     },
@@ -56,6 +56,14 @@ impl Modify for ApiRegistration {
         let components = openapi.components.get_or_insert_with(Components::new);
 
         for endpoint in inventory::iter::<OpenAPIRegistration> {
+            let mut tags: Vec<&str> = vec![];
+            for extra in endpoint.config.extras {
+                match extra {
+                    SkipDefaultResponse => {}
+                    super::OpenAPIExtra::Tag(x) => tags.push(x.to_owned()),
+                }
+            }
+
             let mut request_schemas = Vec::new();
             let request_schema = (endpoint.request)(&mut request_schemas); //TODO: fix () type not giving None() 
 
@@ -104,12 +112,92 @@ impl Modify for ApiRegistration {
                 operation = operation.response(extra_response.status_code, response.build());
             }
 
+            for url_param in endpoint.url.url_params {
+                match url_param {
+                    super::Param::String(name) => {
+                        operation = operation.parameter(
+                            ParameterBuilder::new()
+                                .name(name.to_owned())
+                                .required(from_bool_to_required(true))
+                                .parameter_in(utoipa::openapi::path::ParameterIn::Path)
+                                .schema(Some(
+                                    ObjectBuilder::new().schema_type(Type::String).build(),
+                                )),
+                        )
+                    }
+                    super::Param::I64(name) => {
+                        operation = operation.parameter(
+                            ParameterBuilder::new()
+                                .name(name.to_owned())
+                                .required(from_bool_to_required(true))
+                                .parameter_in(utoipa::openapi::path::ParameterIn::Path)
+                                .schema(Some(
+                                    ObjectBuilder::new().schema_type(Type::Integer).build(),
+                                )),
+                        )
+                    }
+                    super::Param::Bool(name) => {
+                        operation = operation.parameter(
+                            ParameterBuilder::new()
+                                .name(name.to_owned())
+                                .required(from_bool_to_required(true))
+                                .parameter_in(utoipa::openapi::path::ParameterIn::Path)
+                                .schema(Some(
+                                    ObjectBuilder::new().schema_type(Type::Boolean).build(),
+                                )),
+                        )
+                    }
+                }
+            }
+
+            for query_param in endpoint.url.query_params {
+                match query_param {
+                    super::Param::String(name) => {
+                        operation = operation.parameter(
+                            ParameterBuilder::new()
+                                .name(name.to_owned())
+                                .parameter_in(utoipa::openapi::path::ParameterIn::Query)
+                                .required(from_bool_to_required(false))
+                                .schema(Some(
+                                    ObjectBuilder::new().schema_type(Type::String).build(),
+                                )),
+                        )
+                    }
+                    super::Param::I64(name) => {
+                        operation = operation.parameter(
+                            ParameterBuilder::new()
+                                .name(name.to_owned())
+                                .parameter_in(utoipa::openapi::path::ParameterIn::Query)
+                                .required(from_bool_to_required(false))
+                                .schema(Some(
+                                    ObjectBuilder::new().schema_type(Type::Integer).build(),
+                                )),
+                        )
+                    }
+                    super::Param::Bool(name) => {
+                        operation = operation.parameter(
+                            ParameterBuilder::new()
+                                .name(name.to_owned())
+                                .parameter_in(utoipa::openapi::path::ParameterIn::Query)
+                                .required(from_bool_to_required(false))
+                                .schema(Some(
+                                    ObjectBuilder::new().schema_type(Type::Boolean).build(),
+                                )),
+                        )
+                    }
+                }
+            }
+
             if endpoint.auth {
                 operation = operation.security(SecurityRequirement::new::<
                     std::string::String,
                     [String; 0],
                     String,
                 >("bearerAuth".to_string(), []))
+            }
+
+            for tag in tags {
+                operation = operation.tag(tag)
             }
 
             openapi.paths.add_path_operation(
