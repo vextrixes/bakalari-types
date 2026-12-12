@@ -53,9 +53,7 @@ impl Modify for ApiRegistration {
 
             let mut operation = OperationBuilder::new()
                 .operation_id(Some(endpoint.name.to_string()))
-                .deprecated(from_option_bool_to_option_deprecated(
-                    endpoint.config.deprecated,
-                ));
+                .deprecated(endpoint.config.deprecated.map(from_bool_to_deprecated));
 
             if endpoint.use_request_body {
                 let request_body = RequestBodyBuilder::new()
@@ -204,15 +202,6 @@ fn from_bool_to_deprecated(value: bool) -> utoipa::openapi::Deprecated {
     match value {
         true => utoipa::openapi::Deprecated::True,
         false => utoipa::openapi::Deprecated::False,
-    }
-}
-
-fn from_option_bool_to_option_deprecated(
-    value: Option<bool>,
-) -> Option<utoipa::openapi::Deprecated> {
-    match value {
-        Some(x) => Some(from_bool_to_deprecated(x)),
-        None => None,
     }
 }
 
