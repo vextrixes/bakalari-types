@@ -10,7 +10,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Gives the permanent timetable",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
@@ -31,7 +31,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Gives the permanent timetable for a class",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
@@ -48,7 +48,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Gives the current timetable",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
@@ -69,7 +69,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Gives the current timetable for a class",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]

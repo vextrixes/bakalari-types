@@ -10,7 +10,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Gives the number of uncompleted homeworks",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Homework")]
@@ -34,7 +34,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Returns the homework completion status",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Homework")]

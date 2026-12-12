@@ -10,7 +10,7 @@ new_endpoint!(
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
         request_body_description: None,
-        response_description: "TODO",
+        response_description: "Returns web modules enabled by the server",
         deprecated: None,
         extra_responses: &[],
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Web modules")]

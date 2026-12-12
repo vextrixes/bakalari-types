@@ -74,7 +74,7 @@ new_endpoint!(
     true,
     crate::endpoints::OpenAPIEndpointConfig {
         request_body_required: false,
-        request_body_description: Some("TODO"),
+        request_body_description: Some("Unknown request type (TODO)"),
         response_description: "TODO",
         deprecated: None,
         extra_responses: &[],
