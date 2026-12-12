@@ -4,30 +4,10 @@ use utoipa::{
     ToSchema,
     openapi::{HttpMethod, RefOr, Schema},
 };
+
 pub enum Endpoint<Response, Request> {
     //TODO: better url handling. (defining api version/is base url used/query/url params)
     Get {
-        url: &'static str,
-        auth: bool,
-        _types: PhantomData<fn() -> (Response, Request)>,
-    },
-    Post {
-        url: &'static str,
-        auth: bool,
-        content_type: ContentType,
-        _types: PhantomData<fn() -> (Response, Request)>,
-    },
-    Put {
-        url: &'static str,
-        auth: bool,
-        content_type: ContentType,
-        _types: PhantomData<fn() -> (Response, Request)>,
-    },
-}
-
-pub enum TEndpoint<Response, Request> {
-    //TODO: better url handling. (defining api version/is base url used/query/url params)
-    Get {
         url: Url,
         auth: bool,
         _types: PhantomData<(Response, Request)>,
@@ -45,8 +25,6 @@ pub enum TEndpoint<Response, Request> {
         _types: PhantomData<(Response, Request)>,
     },
 }
-
-// inventory::collect!(TEndpoint);
 
 pub enum ContentType {
     Urlencoded,
@@ -79,16 +57,40 @@ pub enum Param {
     I64(&'static str),
 }
 
+pub(crate) struct OpenAPIEndpointConfig {
+    pub request_body_required: bool,
+    pub request_body_description: Option<&'static str>,
+    pub response_description: &'static str,
+    pub deprecated: Option<bool>,
+    pub extra_responses: &'static [OpenAPIExtraResponse],
+    #[allow(unused)]
+    pub extras: &'static [OpenAPIExtra],
+}
+
+#[derive(PartialEq)]
+pub(crate) enum OpenAPIExtra {
+    SkipDefaultResponse
+}
+
+pub(crate) struct OpenAPIExtraResponse {
+    pub response: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
+    pub response_description: &'static str,
+    pub content_type: ContentType,
+    pub status_code: &'static str,
+}
+
 type SchemaEntry = (String, RefOr<Schema>);
 
 pub(crate) struct OpenAPIRegistration {
     pub response: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
     pub request: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
     pub content_type: ContentType,
+    pub config: OpenAPIEndpointConfig,
     pub methods: &'static [HttpMethod],
     pub auth: bool,
     pub url: Url,
     pub name: &'static str,
+    pub use_request_body: bool
 }
 
 inventory::collect!(OpenAPIRegistration);
@@ -97,75 +99,3 @@ pub(crate) fn collect_schema<T: ToSchema>(out: &mut Vec<SchemaEntry>) -> RefOr<S
     T::schemas(out);
     T::schema()
 }
-
-// pub(crate) mod macros {
-//     macro_rules! new_endpoint {
-//         ($name:ident, Get, $url:literal, $auth:literal, $response:ty) => {
-//             pub mod $name {
-//                 pub const ENDPOINT: crate::endpoints::Endpoint<$response, ()> =
-//                     crate::endpoints::Endpoint::Get {
-//                         url: $url,
-//                         auth: $auth,
-//                         _types: std::marker::PhantomData,
-//                     };
-//                 pub type Response = $response;
-//                 pub type Request = ();
-//             }
-//         };
-
-//         ($name:ident, Post, $url:literal, $auth:literal, $content_type:path, $response:ty, $request:ty) => {
-//             pub mod $name {
-//                 pub const ENDPOINT: crate::endpoints::Endpoint<$response, $request> =
-//                     crate::endpoints::Endpoint::Post {
-//                         url: $url,
-//                         auth: $auth,
-//                         content_type: $content_type,
-//                         _types: std::marker::PhantomData,
-//                     };
-//                 pub type Response = $response;
-//                 pub type Request = $request;
-//             }
-//         };
-//         ($name:ident, Post, $url:literal, $auth:literal, $response:ty, $request:ty) => {
-//             pub mod $name {
-//                 pub const ENDPOINT: crate::endpoints::Endpoint<$response, $request> =
-//                     crate::endpoints::Endpoint::Post {
-//                         url: $url,
-//                         auth: $auth,
-//                         content_type: crate::endpoints::ContentType::Json,
-//                         _types: std::marker::PhantomData,
-//                     };
-//                 pub type Response = $response;
-//                 pub type Request = $request;
-//             }
-//         };
-
-//         ($name:ident, Put, $url:literal, $auth:literal, $content_type:path, $response:ty, $request:ty) => {
-//             pub mod $name {
-//                 pub const ENDPOINT: crate::endpoints::Endpoint<$response, $request> =
-//                     crate::endpoints::Endpoint::Put {
-//                         url: $url,
-//                         auth: $auth,
-//                         content_type: $content_type,
-//                         _types: std::marker::PhantomData,
-//                     };
-//                 pub type Response = $response;
-//                 pub type Request = $request;
-//             }
-//         };
-//         ($name:ident, Put, $url:literal, $auth:literal, $response:ty, $request:ty) => {
-//             pub mod $name {
-//                 pub const ENDPOINT: crate::endpoints::Endpoint<$response, $request> =
-//                     crate::endpoints::Endpoint::Put {
-//                         url: $url,
-//                         auth: $auth,
-//                         content_type: crate::endpoints::ContentType::Json,
-//                         _types: std::marker::PhantomData,
-//                     };
-//                 pub type Response = $response;
-//                 pub type Request = $request;
-//             }
-//         };
-//     }
-//     pub(crate) use new_endpoint;
-// }

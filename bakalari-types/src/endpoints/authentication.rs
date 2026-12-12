@@ -11,7 +11,15 @@ new_endpoint!(
     Urlencoded,
     crate::authentication::LoginSuccess,
     crate::authentication::LoginRequest,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: Some("goon"),
+        response_description: "goon",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[]
+    }
 );
 
 new_endpoint!(
@@ -23,7 +31,15 @@ new_endpoint!(
     },
     false,
     crate::authentication::OpenIdDiscovery,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: Some("goon"),
+        response_description: "goon",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[]
+    }
 );
 
 new_endpoint!(
@@ -35,7 +51,15 @@ new_endpoint!(
     },
     true,
     String,
-    true
+    true,
+    crate::endpoints::OpenAPIEndpointConfig {
+        request_body_required: false,
+        request_body_description: Some("goon"),
+        response_description: "goon",
+        deprecated: None,
+        extra_responses: &[],
+        extras: &[]
+    }
 );
 
 #[cfg(feature = "OpenAPI")]

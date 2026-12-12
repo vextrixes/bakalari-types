@@ -2,7 +2,7 @@ use proc_macro::TokenStream;
 //use proc_macro2::Span;
 use quote::{ToTokens, quote};
 use syn::{
-    ExprStruct, Ident, LitBool, Type,
+    Expr, Ident, LitBool, Type,
     parse::{Parse, ParseStream},
     parse_macro_input,
 };
@@ -18,18 +18,19 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
         response,
         request,
         open_api,
+        open_api_config,
     } = parse_macro_input!(input as Endpoint);
 
     let endpoind_def = match method {
         Method::Get => quote! {
-            crate::endpoints::TEndpoint::Get {
+            crate::endpoints::Endpoint::Get {
                 url: #url,
                 auth: #auth,
                 _types: std::marker::PhantomData,
         };
         },
         Method::Post => quote! {
-            crate::endpoints::TEndpoint::Post {
+            crate::endpoints::Endpoint::Post {
                 url: #url,
                 auth: #auth,
                 content_type: #content_type,
@@ -37,7 +38,7 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
         };
         },
         Method::Put => quote! {
-            crate::endpoints::TEndpoint::Put {
+            crate::endpoints::Endpoint::Put {
                 url: #url,
                 auth: #auth,
                 content_type: #content_type,
@@ -46,30 +47,39 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
         },
     };
 
-    let name_str = name.to_string();
-
-    let open_api_method = method.to_open_api_tokens();
-
     let open_api_registration = match open_api.value() {
-        true => quote! {inventory::submit!
-        {
-            crate::endpoints::OpenAPIRegistration {
-                response: crate::endpoints::collect_schema::<#response>,
-                request: crate::endpoints::collect_schema::<#request>,
-                content_type: #content_type,
-                methods: &[#open_api_method],
-                auth: #auth,
-                url: #url,
-                name:  #name_str
+        true => {
+            let name_str = name.to_string();
+
+            let open_api_method = method.to_open_api_tokens();
+
+            let mut use_request_body = true;
+            
+            if method == Method::Get{
+                use_request_body = false;
             }
-        }
-        },
+
+            quote! {inventory::submit!
+            {
+                crate::endpoints::OpenAPIRegistration {
+                    response: crate::endpoints::collect_schema::<#response>,
+                    request: crate::endpoints::collect_schema::<#request>,
+                    config: #open_api_config,
+                    content_type: #content_type,
+                    methods: &[#open_api_method],
+                    auth: #auth,
+                    url: #url,
+                    name:  #name_str,
+                    use_request_body: #use_request_body
+                }
+            }
+        }},
         false => quote! {},
     };
 
     quote! {
         pub mod #name{
-            pub const ENDPOINT: crate::endpoints::TEndpoint<#response, #request> =
+            pub const ENDPOINT: crate::endpoints::Endpoint<#response, #request> =
                 #endpoind_def
             pub type Response = #response;
             pub type Request = #request;
@@ -83,12 +93,13 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
 struct Endpoint {
     name: Ident,
     method: Method,
-    url: ExprStruct,
+    url: Expr,
     auth: LitBool,
     content_type: ContentType,
     response: Type,
     request: Type,
     open_api: LitBool,
+    open_api_config: Expr,
 }
 
 impl Parse for Endpoint {
@@ -99,7 +110,7 @@ impl Parse for Endpoint {
         let method: Method = input.parse::<Ident>()?.to_string().into();
 
         input.parse::<syn::Token![,]>()?;
-        let url = input.parse()?;
+        let url: Expr = input.parse()?;
 
         input.parse::<syn::Token![,]>()?;
         let auth = input.parse()?;
@@ -138,7 +149,15 @@ impl Parse for Endpoint {
         }
 
         input.parse::<syn::Token![,]>()?;
-        let open_api = input.parse()?;
+        let open_api: LitBool = input.parse()?;
+
+        let open_api_config: Expr;
+        if open_api.value() {
+            input.parse::<syn::Token![,]>()?;
+            open_api_config = input.parse()?;
+        } else {
+            open_api_config = url.clone(); //TODO fix this placeholder
+        }
 
         Ok(Self {
             name,
@@ -149,6 +168,7 @@ impl Parse for Endpoint {
             response,
             request,
             open_api,
+            open_api_config,
         })
     }
 }
@@ -171,12 +191,15 @@ impl From<String> for ContentType {
 impl ToTokens for ContentType {
     fn to_tokens(&self, tokens: &mut proc_macro2::TokenStream) {
         match self {
-            ContentType::Urlencoded => tokens.extend(quote! {crate::endpoints::ContentType::Urlencoded}),
+            ContentType::Urlencoded => {
+                tokens.extend(quote! {crate::endpoints::ContentType::Urlencoded})
+            }
             ContentType::Json => tokens.extend(quote! {crate::endpoints::ContentType::Json}),
         }
     }
 }
 
+#[derive(PartialEq)]
 enum Method {
     Get,
     Post,

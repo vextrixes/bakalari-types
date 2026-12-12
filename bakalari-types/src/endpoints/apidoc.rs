@@ -27,7 +27,7 @@ use utoipa::{
     },
 };
 
-use crate::endpoints::{ContentType, OpenAPIRegistration};
+use crate::endpoints::{ContentType, OpenAPIExtra::SkipDefaultResponse, OpenAPIRegistration};
 
 #[derive(Default)]
 struct BearerAddon;
@@ -62,45 +62,88 @@ impl Modify for ApiRegistration {
             let mut response_schemas = Vec::new();
             let response_schema = (endpoint.response)(&mut response_schemas); //TODO: fix () type not giving None() 
 
-            let request_body = RequestBodyBuilder::new()
-                .description(Some("TODO"))
-                .required(Some(utoipa::openapi::Required::True))
-                .content(
-                    endpoint.content_type.to_http(),
-                    Content::new(Some(request_schema)),
-                )
-                .build();
+            let mut operation = OperationBuilder::new()
+                .operation_id(Some(endpoint.name.to_string()))
+                .deprecated(from_option_bool_to_option_deprecated(
+                    endpoint.config.deprecated,
+                ));
 
-            let response = ResponseBuilder::new().description("TODO").content(
-                ContentType::Json.to_http(),
-                Content::new(Some(response_schema)),
+            if endpoint.use_request_body {
+                let request_body = RequestBodyBuilder::new()
+                    .description(endpoint.config.request_body_description)
+                    .required(Some(from_bool_to_required(
+                        endpoint.config.request_body_required,
+                    )))
+                    .content(
+                        endpoint.content_type.to_http(),
+                        Content::new(Some(request_schema)),
+                    );
+
+                operation = operation.request_body(Some(request_body.build()))
+            }
+
+            if !endpoint.config.extras.contains(&SkipDefaultResponse) {
+                let response = ResponseBuilder::new()
+                    .description(endpoint.config.response_description)
+                    .content(
+                        ContentType::Json.to_http(),
+                        Content::new(Some(response_schema)),
+                    );
+
+                operation = operation.response("200", response.build());
+            }
+
+            for extra_response in endpoint.config.extra_responses {
+                let response = ResponseBuilder::new()
+                    .description(extra_response.response_description)
+                    .content(
+                        extra_response.content_type.to_http(),
+                        Content::new(Some((extra_response.response)(&mut response_schemas))),
+                    );
+
+                operation = operation.response(extra_response.status_code, response.build());
+            }
+
+            if endpoint.auth {
+                operation = operation.security(SecurityRequirement::new::<
+                    std::string::String,
+                    [String; 0],
+                    String,
+                >("bearerAuth".to_string(), []))
+            }
+
+            openapi.paths.add_path_operation(
+                endpoint.url.path,
+                endpoint.methods.into(),
+                operation.build(),
             );
-
-            let operation = match endpoint.auth {
-                true => OperationBuilder::new()
-                    .operation_id(Some(endpoint.name.to_string()))
-                    .request_body(Some(request_body))
-                    .response("200", response)
-                    .security(SecurityRequirement::new::<
-                        std::string::String,
-                        [String; 0],
-                        String,
-                    >("bearerAuth".to_string(), []))
-                    .build(),
-                false => OperationBuilder::new()
-                    .operation_id(Some(endpoint.name.to_string()))
-                    .request_body(Some(request_body))
-                    .response("200", response)
-                    .build(),
-            };
-
-            openapi
-                .paths
-                .add_path_operation(endpoint.url.path, endpoint.methods.into(), operation);
 
             components.schemas.extend(request_schemas);
             components.schemas.extend(response_schemas);
         }
+    }
+}
+
+fn from_bool_to_required(value: bool) -> utoipa::openapi::Required {
+    match value {
+        true => utoipa::openapi::Required::True,
+        false => utoipa::openapi::Required::False,
+    }
+}
+
+fn from_bool_to_deprecated(value: bool) -> utoipa::openapi::Deprecated {
+    match value {
+        true => utoipa::openapi::Deprecated::True,
+        false => utoipa::openapi::Deprecated::False,
+    }
+}
+
+fn from_option_bool_to_option_deprecated(
+    value: Option<bool>,
+) -> Option<utoipa::openapi::Deprecated> {
+    match value {
+        Some(x) => Some(from_bool_to_deprecated(x)),
+        None => None,
     }
 }
 
