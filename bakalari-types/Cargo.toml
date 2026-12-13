@@ -19,6 +19,6 @@ name = "generate-open-api"
 required-features = ["OpenAPI"]
 
 [features]
-default = ["OpenAPI"]
+default = []
 OpenAPI = ["Endpoints", "dep:utoipa", "dep:serde_json", "dep:bakalari-types-macros"]
 Endpoints = []

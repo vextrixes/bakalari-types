@@ -41,7 +41,11 @@ new_endpoint!(
 new_endpoint!(
     get_week_timetable,
     Get,
-    crate::endpoints::Url::from_str("/api/3/timetable/actual"),
+    crate::endpoints::Url {
+        path: "/api/3/timetable/actual",
+        query_params: &[crate::endpoints::Param::String("date")],
+        url_params: &[]
+    },
     true,
     crate::timetable::Timetable,
     true,
@@ -60,7 +64,7 @@ new_endpoint!(
     Get,
     crate::endpoints::Url {
         path: "/api/3/timetable/actual/class/{classId}",
-        query_params: &[],
+        query_params: &[crate::endpoints::Param::String("date")],
         url_params: &[crate::endpoints::Param::String("classId")]
     },
     true,
@@ -75,3 +79,5 @@ new_endpoint!(
         extras: &[crate::endpoints::OpenAPIExtra::Tag("Timetable")]
     }
 );
+
+//TODO: endpoint /api/3/timetable/student/:studentId?toDate=str&fromDate=str

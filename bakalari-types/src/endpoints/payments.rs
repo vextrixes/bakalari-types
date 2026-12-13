@@ -1,5 +1,7 @@
 use bakalari_types_macros::new_endpoint;
 
+//TODO: query params
+
 new_endpoint!(
     get_class_fund_info,
     Get,

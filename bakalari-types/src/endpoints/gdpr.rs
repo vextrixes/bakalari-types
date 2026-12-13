@@ -24,7 +24,7 @@ new_endpoint!(
     Put,
     crate::endpoints::Url {
         path: "/api/3/gdpr/consent/{id}/revoke-request",
-        query_params: &[],
+        query_params: &[crate::endpoints::Param::String("notice")],
         url_params: &[crate::endpoints::Param::String("id")]
     },
     true,
@@ -70,7 +70,7 @@ new_endpoint!(
     Put,
     crate::endpoints::Url {
         path: "/api/3/gdpr/consent/{id}/disagree",
-        query_params: &[],
+        query_params: &[crate::endpoints::Param::String("notice")],
         url_params: &[crate::endpoints::Param::String("id")]
     },
     true,

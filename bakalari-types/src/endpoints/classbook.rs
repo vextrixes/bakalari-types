@@ -85,7 +85,14 @@ new_endpoint!(
 new_endpoint!(
     get_classbook,
     Get,
-    crate::endpoints::Url::from_str("/api/3/classbook"),
+    crate::endpoints::Url {
+        path: "/api/3/classbook",
+        query_params: &[
+            crate::endpoints::Param::String("from"),
+            crate::endpoints::Param::String("to")
+        ],
+        url_params: &[]
+    },
     true,
     crate::classbook::Entries,
     true,

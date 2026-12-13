@@ -47,8 +47,8 @@ new_endpoint!(
     crate::endpoints::Url {
         path: "/api/3/homeworks",
         query_params: &[
-            crate::endpoints::Param::String("from"), //DateTime
-            crate::endpoints::Param::String("to")    //DateTime
+            crate::endpoints::Param::String("from"),
+            crate::endpoints::Param::String("to")
         ],
         url_params: &[]
     },

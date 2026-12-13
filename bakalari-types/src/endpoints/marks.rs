@@ -22,7 +22,11 @@ new_endpoint!(
 new_endpoint!(
     get_count_new_marks,
     Get,
-    crate::endpoints::Url::from_str("/api/3/marks/count-new"),
+    crate::endpoints::Url {
+        path: "/api/3/marks/count-new",
+        query_params: &[crate::endpoints::Param::String("lastCheckDate")],
+        url_params: &[]
+    },
     true,
     i64,
     true,
@@ -39,7 +43,15 @@ new_endpoint!(
 new_endpoint!(
     get_marks,
     Get,
-    crate::endpoints::Url::from_str("/api/3/marks"),
+    crate::endpoints::Url {
+        path: "/api/3/marks",
+        query_params: &[
+            crate::endpoints::Param::String("lastCheckDate"),
+            crate::endpoints::Param::String("from"),
+            crate::endpoints::Param::String("to")
+        ],
+        url_params: &[]
+    },
     true,
     crate::marks::Marks,
     true,

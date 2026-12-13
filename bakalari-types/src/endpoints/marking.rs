@@ -5,7 +5,11 @@ new_endpoint!(
     Post,
     crate::endpoints::Url {
         path: "/api/3/marking/atoms/{atomId}/headers",
-        query_params: &[],
+        query_params: &[
+            crate::endpoints::Param::String("headerId"),
+            crate::endpoints::Param::String("semesterId"),
+            crate::endpoints::Param::Bool("usePublishDate")
+        ],
         url_params: &[crate::endpoints::Param::String("atomId")]
     },
     true,
@@ -49,7 +53,10 @@ new_endpoint!(
     Get,
     crate::endpoints::Url {
         path: "/api/3/marking/atoms/{atomId}/headers",
-        query_params: &[],
+        query_params: &[
+            crate::endpoints::Param::String("headerId"),
+            crate::endpoints::Param::String("semesterId")
+        ],
         url_params: &[crate::endpoints::Param::String("atomId")]
     },
     true,
@@ -70,7 +77,7 @@ new_endpoint!(
     Get,
     crate::endpoints::Url {
         path: "/api/3/marking/marks/{atomId}",
-        query_params: &[],
+        query_params: &[crate::endpoints::Param::String("semesterId")],
         url_params: &[crate::endpoints::Param::String("atomId")]
     },
     true,
@@ -91,7 +98,10 @@ new_endpoint!(
     Post,
     crate::endpoints::Url {
         path: "/api/3/marking/marks/{atomId}",
-        query_params: &[],
+        query_params: &[
+            crate::endpoints::Param::Bool("usePublishDate"),
+            crate::endpoints::Param::String("semesterId")
+        ],
         url_params: &[crate::endpoints::Param::String("atomId")]
     },
     true,

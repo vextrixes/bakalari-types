@@ -20,7 +20,11 @@ new_endpoint!(
 new_endpoint!(
     get_pedagogical_measures,
     Get,
-    crate::endpoints::Url::from_str("/api/3/marks/measures"),
+    crate::endpoints::Url {
+        path: "/api/3/marks/measures",
+        query_params: &[crate::endpoints::Param::String("from")],
+        url_params: &[]
+    },
     true,
     crate::semesters::PedagogicalMeasures,
     true,

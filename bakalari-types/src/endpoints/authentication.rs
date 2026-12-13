@@ -39,7 +39,11 @@ new_endpoint!(
 new_endpoint!(
     get_login_token,
     Get,
-    crate::endpoints::Url::from_str("/api/3/logintoken"),
+    crate::endpoints::Url {
+        path: "/api/3/logintoken",
+        query_params: &[crate::endpoints::Param::String("returnUrl")],
+        url_params: &[]
+    },
     true,
     String,
     true,
