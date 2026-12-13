@@ -4,7 +4,7 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 #[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct SubjectMarks {
@@ -18,7 +18,7 @@ pub struct SubjectMarks {
     pub temporary_mark_note: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq)]
 #[cfg_attr(feature = "OpenAPI", derive(utoipa::ToSchema))]
 #[serde(rename_all = "PascalCase")]
 pub struct Marks {

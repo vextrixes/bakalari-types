@@ -25,6 +25,7 @@ pub enum Endpoint<Response, Request> {
     },
 }
 
+#[derive(Debug, Clone, PartialEq, Copy)]
 pub enum ContentType {
     Urlencoded,
     Json,
