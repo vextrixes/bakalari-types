@@ -59,7 +59,9 @@ pub fn new_endpoint(input: TokenStream) -> TokenStream {
                 use_request_body = false;
             }
 
-            quote! {inventory::submit!
+            quote! {
+                #[cfg(feature = "OpenAPI")]
+                inventory::submit!
                 {
                     crate::endpoints::OpenAPIRegistration {
                         response: crate::endpoints::collect_schema::<#response>,

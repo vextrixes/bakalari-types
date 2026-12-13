@@ -1,10 +1,5 @@
 use std::marker::PhantomData;
 
-use utoipa::{
-    ToSchema,
-    openapi::{HttpMethod, RefOr, Schema},
-};
-
 pub enum Endpoint<Response, Request> {
     Get {
         url: Url,
@@ -78,46 +73,58 @@ pub enum Param {
     Bool(&'static str),
 }
 
-pub(crate) struct OpenAPIEndpointConfig {
-    pub request_body_required: bool,
-    pub request_body_description: Option<&'static str>,
-    pub response_description: &'static str,
-    pub deprecated: Option<bool>,
-    pub extra_responses: &'static [OpenAPIExtraResponse],
-    #[allow(unused)]
-    pub extras: &'static [OpenAPIExtra],
+#[cfg(feature = "OpenAPI")]
+mod open_api {
+    use crate::endpoints::{ContentType, Url};
+    use utoipa::{
+        ToSchema,
+        openapi::{HttpMethod, RefOr, Schema},
+    };
+
+    pub(crate) struct OpenAPIEndpointConfig {
+        pub request_body_required: bool,
+        pub request_body_description: Option<&'static str>,
+        pub response_description: &'static str,
+        pub deprecated: Option<bool>,
+        pub extra_responses: &'static [OpenAPIExtraResponse],
+        #[allow(unused)]
+        pub extras: &'static [OpenAPIExtra],
+    }
+
+    #[derive(PartialEq)]
+    pub(crate) enum OpenAPIExtra {
+        SkipDefaultResponse,
+        Tag(&'static str),
+    }
+
+    pub(crate) struct OpenAPIExtraResponse {
+        pub response: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
+        pub response_description: &'static str,
+        pub content_type: ContentType,
+        pub status_code: &'static str,
+    }
+
+    type SchemaEntry = (String, RefOr<Schema>);
+
+    pub(crate) struct OpenAPIRegistration {
+        pub response: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
+        pub request: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
+        pub content_type: ContentType,
+        pub config: OpenAPIEndpointConfig,
+        pub methods: &'static [HttpMethod],
+        pub auth: bool,
+        pub url: Url,
+        pub name: &'static str,
+        pub use_request_body: bool,
+    }
+
+    inventory::collect!(OpenAPIRegistration);
+
+    pub(crate) fn collect_schema<T: ToSchema>(out: &mut Vec<SchemaEntry>) -> RefOr<Schema> {
+        T::schemas(out);
+        T::schema()
+    }
 }
 
-#[derive(PartialEq)]
-pub(crate) enum OpenAPIExtra {
-    SkipDefaultResponse,
-    Tag(&'static str),
-}
-
-pub(crate) struct OpenAPIExtraResponse {
-    pub response: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
-    pub response_description: &'static str,
-    pub content_type: ContentType,
-    pub status_code: &'static str,
-}
-
-type SchemaEntry = (String, RefOr<Schema>);
-
-pub(crate) struct OpenAPIRegistration {
-    pub response: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
-    pub request: fn(&mut Vec<SchemaEntry>) -> RefOr<Schema>,
-    pub content_type: ContentType,
-    pub config: OpenAPIEndpointConfig,
-    pub methods: &'static [HttpMethod],
-    pub auth: bool,
-    pub url: Url,
-    pub name: &'static str,
-    pub use_request_body: bool,
-}
-
-inventory::collect!(OpenAPIRegistration);
-
-pub(crate) fn collect_schema<T: ToSchema>(out: &mut Vec<SchemaEntry>) -> RefOr<Schema> {
-    T::schemas(out);
-    T::schema()
-}
+#[cfg(feature = "OpenAPI")]
+pub(crate) use open_api::*;
